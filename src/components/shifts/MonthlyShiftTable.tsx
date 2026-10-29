@@ -345,33 +345,27 @@ export function MonthlyShiftTable({
     }) => {
       if (isSelected) {
         return cn(
-          "outline-2 outline-offset-[-2px] outline-solid outline-sky-500 bg-sky-100 dark:bg-sky-950/60",
-          isInteractive &&
-            !isDisabled &&
-            "cursor-cell hover:bg-sky-200 dark:hover:bg-sky-900/80",
+          "outline-2 outline-offset-[-2px] outline-solid outline-selected-ring bg-selected",
+          isInteractive && !isDisabled && "cursor-cell hover:bg-selected-hover",
         );
       }
 
       if (isConflict) {
         return cn(
-          "bg-red-300 dark:bg-red-400/50",
-          isInteractive &&
-            !isDisabled &&
-            "cursor-cell hover:bg-red-400 dark:hover:bg-red-400/60",
+          "bg-conflict font-semibold text-conflict-ink",
+          isInteractive && !isDisabled && "cursor-cell hover:bg-conflict-hover",
         );
       }
 
       if (isWeekendOrHoliday) {
         return cn(
-          "bg-gray-200 dark:bg-gray-700",
-          isInteractive &&
-            !isDisabled &&
-            "cursor-cell hover:bg-gray-300 dark:hover:bg-gray-600",
+          "bg-weekend",
+          isInteractive && !isDisabled && "cursor-cell hover:bg-weekend-hover",
         );
       }
 
       return isInteractive && !isDisabled
-        ? "cursor-cell bg-white hover:bg-gray-100 dark:bg-background dark:hover:bg-muted/60"
+        ? "cursor-cell bg-card hover:bg-accent"
         : undefined;
     },
     [isInteractive],
@@ -389,24 +383,20 @@ export function MonthlyShiftTable({
     }) => {
       if (isConflict) {
         return cn(
-          "bg-red-300 dark:bg-red-400/50",
-          isInteractive &&
-            !isDisabled &&
-            "cursor-cell hover:bg-red-400 dark:hover:bg-red-400/60",
+          "bg-conflict font-semibold text-conflict-ink",
+          isInteractive && !isDisabled && "cursor-cell hover:bg-conflict-hover",
         );
       }
 
       if (isWeekendOrHoliday) {
         return cn(
-          "bg-gray-200 dark:bg-gray-700",
-          isInteractive &&
-            !isDisabled &&
-            "cursor-cell hover:bg-gray-300 dark:hover:bg-gray-600",
+          "bg-weekend",
+          isInteractive && !isDisabled && "cursor-cell hover:bg-weekend-hover",
         );
       }
 
       return isInteractive && !isDisabled
-        ? "cursor-cell bg-white hover:bg-gray-100 dark:bg-background dark:hover:bg-muted/60"
+        ? "cursor-cell bg-card hover:bg-accent"
         : undefined;
     },
     [isInteractive],
@@ -493,10 +483,10 @@ export function MonthlyShiftTable({
             <th
               key={column.id}
               className={cn(
-                "py-1 text-center",
+                "py-2 text-center",
                 index === 0
                   ? "pl-1 pr-1"
-                  : "min-w-[120px] border-l border-gray-400 px-2",
+                  : "min-w-[120px] border-l border-sheet-rule px-2",
               )}
             >
               <span className="flex flex-col items-center leading-tight">
@@ -509,7 +499,7 @@ export function MonthlyShiftTable({
               </span>
             </th>
           ))}
-          <th className="min-w-[140px] border-l border-gray-400 px-2 py-1 text-center">
+          <th className="min-w-[140px] border-l border-sheet-rule px-2 py-2 text-center">
             Urlaub
           </th>
         </>
@@ -599,10 +589,10 @@ export function MonthlyShiftTable({
                     }
                   }}
                   className={cn(
-                    "py-1 text-center",
+                    "py-1.5 text-center",
                     index === 0
                       ? "pl-1 pr-1"
-                      : "min-w-[120px] border-l border-gray-400 px-2",
+                      : "min-w-[120px] border-l border-sheet-rule px-2",
                     getContentCellStateClassName({
                       isConflict: cellConflict,
                       isDisabled: isSelectionDisabled,
@@ -710,7 +700,7 @@ export function MonthlyShiftTable({
             })}
             <td
               className={cn(
-                "min-w-[140px] border-l border-gray-400 px-2 py-1 text-center",
+                "min-w-[140px] border-l border-sheet-rule px-2 py-1.5 text-center",
                 getContentCellStateClassName({
                   isConflict: hasVacationConflict,
                   isWeekendOrHoliday,

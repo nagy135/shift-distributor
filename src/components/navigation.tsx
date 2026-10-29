@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/popover";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ProfileModal } from "@/components/ProfileModal";
+import { cn } from "@/lib/utils";
 
 export function Navigation() {
   const pathname = usePathname();
@@ -60,31 +61,37 @@ export function Navigation() {
   }
 
   return (
-    <nav className="flex flex-col">
-      <div className="flex items-center justify-between">
+    <nav className="clinic-nav flex flex-col">
+      <div className="flex h-14 items-center justify-between gap-4 sm:h-16">
         <Link
           href="/"
           aria-label="Dienstplan – zum Kalender"
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="clinic-brand inline-flex shrink-0 items-center gap-2.5 rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <span className="flex size-7 items-center justify-center rounded-lg bg-muted text-muted-foreground sm:size-8">
+          <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground sm:size-9">
             <CalendarClock className="size-4 sm:size-5" aria-hidden="true" />
           </span>
-          <h1 className="text-base font-semibold tracking-tight sm:text-lg">
+          <h1 className="text-lg font-bold tracking-tight sm:text-xl">
             Dienstplan
           </h1>
         </Link>
-        <div className="flex items-center gap-1">
-          <div className="hidden items-center gap-1 md:flex">
+        <div className="clinic-nav-controls flex h-full items-center gap-1">
+          <div className="clinic-links mr-2 hidden h-full items-stretch md:flex">
             {navItems.map((item) => (
-              <Button
+              <Link
                 key={item.href}
-                asChild
-                size="sm"
-                variant={item.active ? "default" : "ghost"}
+                href={item.href}
+                aria-current={item.active ? "page" : undefined}
+                className={cn(
+                  "relative inline-flex items-center px-3 text-[15px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:px-4",
+                  "after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-t-sm lg:after:inset-x-4",
+                  item.active
+                    ? "text-foreground after:bg-primary"
+                    : "text-muted-foreground hover:text-foreground hover:after:bg-sheet-rule-strong",
+                )}
               >
-                <Link href={item.href}>{item.label}</Link>
-              </Button>
+                {item.label}
+              </Link>
             ))}
           </div>
           <Popover>
@@ -112,14 +119,19 @@ export function Navigation() {
                       variant={item.active ? "secondary" : "ghost"}
                       className="w-full justify-start"
                     >
-                      <Link href={item.href}>{item.label}</Link>
+                      <Link
+                        href={item.href}
+                        aria-current={item.active ? "page" : undefined}
+                      >
+                        {item.label}
+                      </Link>
                     </Button>
                   </PopoverClose>
                 ))}
               </div>
             </PopoverContent>
           </Popover>
-          <div className=" ml-2 border-l">
+          <div className="ml-1 border-l pl-1 md:pl-2">
             <ThemeToggle />
           </div>
 
@@ -143,7 +155,7 @@ export function Navigation() {
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent align="end" className="w-72 p-2">
-                  <div className="px-2 py-1 text-xs font-semibold uppercase text-muted-foreground">
+                  <div className="px-2 py-1 text-sm font-semibold">
                     Benachrichtigungen
                   </div>
                   <div className="my-2 h-px bg-border" />
@@ -229,8 +241,8 @@ export function Navigation() {
         </div>
       </div>
 
-      <div className="mt-2 flex items-center justify-end gap-2 border-t pt-2">
-        {!user && (
+      {!user && (
+        <div className="clinic-auth flex items-center justify-end gap-2 border-t py-2">
           <div className="flex items-center gap-3">
             {pathname === "/login" ? (
               <Link
@@ -248,8 +260,8 @@ export function Navigation() {
               </Link>
             )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </nav>
   );
 }

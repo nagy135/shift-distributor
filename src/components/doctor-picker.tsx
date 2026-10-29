@@ -152,7 +152,7 @@ export function DoctorPicker({
                 type="button"
                 className={cn(
                   "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-3 py-1.5 text-left text-sm transition-colors hover:bg-accent",
-                  isSelected && "bg-sky-50/60 dark:bg-sky-950/20",
+                  isSelected && "bg-selected/50",
                 )}
                 onClick={() => onToggleDoctor(doctor.id)}
               >

@@ -45,16 +45,24 @@ function DefaultDateCellContent({
   date,
   dayPrefix,
   isHoliday,
+  isWeekend,
 }: MonthlyTableRowContext) {
   return (
-    <span className="inline-flex items-baseline gap-1">
-      <span>{format(date, "d.", { locale: de })}</span>
-      <span>
-        {isHoliday ? (
-          <span className="text-red-700 dark:text-red-300">{dayPrefix}</span>
-        ) : (
-          dayPrefix
+    <span className="inline-flex items-baseline gap-1.5">
+      <span className="w-7 text-right text-[15px] font-bold">
+        {format(date, "d.", { locale: de })}
+      </span>
+      <span
+        className={cn(
+          "text-xs",
+          isHoliday
+            ? "font-semibold text-red-700 dark:text-red-300"
+            : isWeekend
+              ? "font-semibold text-weekend-mark"
+              : "text-muted-foreground",
         )}
+      >
+        {dayPrefix}
       </span>
     </span>
   );
@@ -83,23 +91,28 @@ export function MonthlyTableBase({
       <div
         ref={containerRef}
         className={cn(
-          "max-w-full overflow-auto rounded-md border select-none",
+          "max-w-full overflow-auto rounded-lg border bg-card select-none",
           containerClassName,
           containerPropsClassName,
         )}
         {...restContainerProps}
       >
-        <table className={cn("w-max min-w-full text-sm", tableClassName)}>
-          <thead className="border-b border-gray-400 bg-muted/50">
+        <table
+          className={cn(
+            "clinic-roster w-max min-w-full text-sm",
+            tableClassName,
+          )}
+        >
+          <thead className="border-b-2 border-foreground/70 bg-card text-[13px] font-semibold">
             <tr>
               <th
-                className="w-[50px] border-r border-gray-400 px-1 py-1 text-left"
+                className="w-[72px] border-r border-sheet-rule-strong px-1 py-2 text-left"
                 aria-label="Datum"
               />
               {headerCells}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-400">
+          <tbody className="divide-y divide-sheet-rule">
             {days.map((date, rowIndex) => {
               const dateKey = format(date, "yyyy-MM-dd");
               const isHoliday = isHolidayDate(date);
@@ -124,14 +137,16 @@ export function MonthlyTableBase({
                 <tr
                   key={dateKey}
                   className={cn(
-                    (isWeekend || isHoliday) && "bg-gray-200 dark:bg-gray-700",
+                    (isWeekend || isHoliday) && "bg-weekend",
                     rowClassName,
                   )}
                   {...restRowProps}
                 >
                   <td
                     className={cn(
-                      "min-w-[50px] border-r border-gray-400 px-1 py-1 text-xs",
+                      "min-w-[72px] border-r border-sheet-rule-strong py-1.5 pr-2 pl-1.5",
+                      (isWeekend || isHoliday) &&
+                        "shadow-[inset_3px_0_0_var(--color-weekend-mark)]",
                       dateCellClassName,
                     )}
                     {...restDateCellProps}

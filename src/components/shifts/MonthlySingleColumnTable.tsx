@@ -46,7 +46,7 @@ export function MonthlySingleColumnTable({
       containerRef={containerRef}
       containerClassName={containerClassName}
       headerCells={
-        <th className="min-w-[180px] border-l border-gray-400 px-2 py-1 text-center">
+        <th className="min-w-[180px] border-l border-sheet-rule px-2 py-2 text-center">
           <span className="flex flex-col items-center leading-tight">
             <span>{column.label}</span>
             {column.headerNote ? (
@@ -58,7 +58,7 @@ export function MonthlySingleColumnTable({
         </th>
       }
       getDateCellProps={() => ({
-        className: isInteractive ? "hover:bg-muted/30" : undefined,
+        className: isInteractive ? "hover:bg-accent" : undefined,
       })}
       renderCells={({ date, dateKey }) => {
         const value = valuesByDate.get(dateKey);
@@ -79,10 +79,10 @@ export function MonthlySingleColumnTable({
             }}
             title={value?.title}
             className={cn(
-              "min-w-[180px] border-l border-gray-400 px-2 py-1 text-center",
-              isInteractive && "cursor-pointer hover:bg-muted/30",
+              "min-w-[180px] border-l border-sheet-rule px-2 py-1.5 text-center",
+              isInteractive && "cursor-pointer hover:bg-accent",
               isSelected &&
-                "outline-2 outline-offset-[-2px] outline-solid outline-sky-500 bg-sky-100 dark:bg-sky-950/60",
+                "outline-2 outline-offset-[-2px] outline-solid outline-selected-ring bg-selected",
               value?.className,
             )}
             onClick={(event) => {

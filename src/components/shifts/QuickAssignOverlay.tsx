@@ -108,7 +108,7 @@ export function QuickAssignOverlay({
       {/* Search + filter bar */}
       <div className="px-3 py-2 border-b">
         <div className="flex items-center gap-2">
-          <div className="flex flex-1 items-center gap-2 rounded-md border bg-background px-2 py-1.5 text-sm focus-within:border-sky-400 focus-within:ring-1 focus-within:ring-sky-400/30">
+          <div className="flex flex-1 items-center gap-2 rounded-md border bg-background px-2 py-1.5 text-sm focus-within:border-ring focus-within:ring-1 focus-within:ring-ring/30">
             <Search className="size-3.5 shrink-0 text-muted-foreground" />
             {filterText ? (
               <span className="flex-1 truncate">{filterText}</span>
@@ -203,9 +203,7 @@ export function QuickAssignOverlay({
                 className={cn(
                   "flex w-full cursor-pointer items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors",
                   index === highlightedIndex && "bg-accent",
-                  isSelected &&
-                    index !== highlightedIndex &&
-                    "bg-sky-50/60 dark:bg-sky-950/20",
+                  isSelected && index !== highlightedIndex && "bg-selected/50",
                 )}
                 onMouseEnter={() => onHighlightChange(index)}
                 onClick={(event) =>
@@ -234,7 +232,6 @@ export function QuickAssignOverlay({
           })
         )}
       </div>
-
     </div>
   );
 }

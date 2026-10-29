@@ -370,8 +370,10 @@ export default function NightShiftsPage() {
     <div className="space-y-6">
       <div className="space-y-3">
         <div>
-          <h2 className="text-2xl font-semibold">Nachtdienste</h2>
-          <p className="text-sm text-muted-foreground">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Nachtdienste
+          </h2>
+          <p className="mt-1 max-w-prose text-sm text-muted-foreground">
             {canManage
               ? "Klicken Sie auf einen Tag oder halten Sie den ersten Tag gedrückt und ziehen Sie bis zum letzten Tag, um einen Zeitraum auszuwählen."
               : `Hier sehen Sie Ihre Nachtdienste fur ${year}.`}
@@ -511,7 +513,7 @@ export default function NightShiftsPage() {
                     <Loader2 className="absolute right-3 top-3 size-4 animate-spin text-muted-foreground" />
                   ) : null}
                   <div className="mb-3">
-                    <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    <div className="text-xs text-muted-foreground">
                       Nachtdienst
                     </div>
                     <div className="mt-1 text-sm font-medium">

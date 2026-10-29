@@ -26,7 +26,7 @@ export function CalendarToolbar({
           <div
             role="group"
             aria-label="Kalenderansicht"
-            className="flex shrink-0 gap-1 rounded-lg bg-muted/60 p-1 sm:w-fit"
+            className="flex shrink-0 gap-1 rounded-lg border bg-card p-1 sm:w-fit"
           >
             <Button
               type="button"

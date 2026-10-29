@@ -405,7 +405,8 @@ export const VacationMonthCalendar = memo(function VacationMonthCalendar({
                   "relative data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 hover:bg-transparent dark:hover:text-inherit flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md [&>span]:text-xs [&>span]:opacity-70",
                   canManageWithPicker && "cursor-pointer",
                   canDragSelect && "touch-none select-none",
-                  openDate === dayKey && "ring-2 ring-sky-500 ring-offset-1",
+                  openDate === dayKey &&
+                    "ring-2 ring-selected-ring ring-offset-1",
                   defaultClassNames.day,
                   className,
                 )}
@@ -414,7 +415,7 @@ export const VacationMonthCalendar = memo(function VacationMonthCalendar({
                 {range && dayKey >= range.start && dayKey <= range.end && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-10 rounded-md bg-sky-500/20 ring-2 ring-inset ring-sky-500"
+                    className="pointer-events-none absolute inset-0 z-10 rounded-md bg-selected-ring/20 ring-2 ring-inset ring-selected-ring"
                   />
                 )}
                 {showVacationOverview && colors.length > 0 && (
@@ -475,9 +476,7 @@ export const VacationMonthCalendar = memo(function VacationMonthCalendar({
             <Loader2 className="absolute right-3 top-3 size-4 animate-spin text-muted-foreground" />
           ) : null}
           <div className="mb-3">
-            <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              Urlaub
-            </div>
+            <div className="text-xs text-muted-foreground">Urlaub</div>
             <div className="mt-1 text-sm font-medium">
               {formatCalendarDateRange(pickerDates)}
             </div>

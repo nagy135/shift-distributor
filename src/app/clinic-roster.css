@@ -1,0 +1,334 @@
+/* Swiss roster geometry with the clinic reference's teal and sky-blue palette.
+   Domain colors (doctor identities, absences, conflicts) remain semantic. */
+.clinic-app {
+  --clinic-teal: #007f80;
+  --clinic-cyan: #007f9f;
+  --clinic-sky: #b9e6f4;
+  --clinic-ink: #164a58;
+}
+.clinic-main {
+  max-width: 1800px;
+}
+.clinic-header {
+  background: var(--clinic-teal);
+  color: #fff;
+}
+.clinic-brand h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+.clinic-brand > span {
+  background: var(--clinic-sky);
+  color: var(--clinic-ink);
+  border-radius: 5px;
+  width: 36px;
+  height: 36px;
+}
+.clinic-header .border-l {
+  border-color: #ffffff40;
+}
+.clinic-header [role="combobox"] {
+  color: #fff;
+}
+.clinic-header [role="combobox"]:hover,
+.clinic-header button:hover {
+  color: var(--clinic-ink);
+}
+.clinic-header [data-slot="avatar-fallback"] {
+  background: var(--clinic-sky);
+  color: var(--clinic-ink);
+}
+.clinic-auth {
+  border-color: #ffffff40;
+}
+.clinic-month > div:first-child {
+  padding: 12px 0 26px;
+  gap: 16px;
+}
+.clinic-month > div:first-child > div {
+  gap: 14px;
+}
+.clinic-month h2 {
+  font-size: 56px;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  font-weight: 700;
+  text-align: left;
+  order: -1;
+  min-width: 0;
+  flex: initial;
+  margin-right: 24px;
+}
+.clinic-month > div:first-child > div > div {
+  border: 0;
+  background: transparent;
+  gap: 12px;
+}
+.clinic-month > div:first-child > div > div > span {
+  display: none;
+}
+.clinic-month button[aria-label$="Monat"] {
+  width: 44px;
+  height: 44px;
+  background: var(--muted);
+  border-radius: 50%;
+}
+.clinic-month button[aria-label="Nächster Monat"] {
+  background: var(--clinic-sky);
+  color: var(--clinic-ink);
+}
+.clinic-month > div:nth-child(2) {
+  padding: 18px 0;
+  border-top: 2px solid var(--primary);
+  border-bottom: 1px solid var(--border);
+}
+.clinic-month [aria-label="Kalenderansicht"] {
+  background: var(--muted);
+  border: 0;
+  border-radius: 7px;
+  padding: 4px;
+}
+.clinic-month [aria-label="Kalenderansicht"] button {
+  border-radius: 4px;
+  min-width: 106px;
+}
+.clinic-month [aria-label="Kalenderaktionen"] button {
+  font-size: 13px;
+}
+.clinic-month [aria-label="Dienste automatisch verteilen"] {
+  background: var(--clinic-cyan);
+  color: #fff;
+  border-color: var(--clinic-cyan);
+  font-weight: 700;
+}
+.clinic-roster {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.clinic-roster thead {
+  background: var(--clinic-teal);
+  color: #fff;
+  border-color: var(--clinic-teal);
+}
+.clinic-roster th {
+  height: 48px;
+  font-size: 14px;
+  font-weight: 600;
+  border-color: #ffffff40;
+}
+.clinic-roster th:first-child {
+  text-align: center;
+  width: 88px;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--clinic-teal);
+}
+.clinic-roster th:first-child:after {
+  content: "Tag";
+}
+.clinic-roster td {
+  height: 38px;
+  padding: 7px 12px;
+}
+.clinic-roster tbody tr > td:first-child {
+  font-weight: 700;
+  min-width: 88px;
+  background: var(--card);
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 1px 0 0 var(--sheet-rule-strong);
+}
+.clinic-roster tbody tr.bg-weekend > td:first-child {
+  background: var(--weekend);
+}
+.clinic-roster tbody tr > td:first-child span {
+  gap: 8px;
+}
+.clinic-roster td:hover:not(:first-child) {
+  outline: 1px solid var(--ring);
+  outline-offset: -1px;
+}
+.clinic-app [role="dialog"] {
+  border-top: 5px solid var(--clinic-cyan);
+}
+.clinic-app main h1 {
+  letter-spacing: -0.7px;
+}
+@media (min-width: 1024px) {
+  .clinic-header {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 216px;
+    z-index: 30;
+    border: 0;
+  }
+  .clinic-header > div {
+    padding: 32px 20px;
+    height: 100%;
+  }
+  .clinic-nav {
+    height: 100%;
+    overflow-y: auto;
+  }
+  .clinic-nav > div:first-child {
+    display: contents;
+  }
+  .clinic-nav-controls {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: minmax(max-content, 1fr) auto;
+    flex: 1;
+    align-items: end;
+    gap: 12px;
+    margin-top: 64px;
+    height: auto;
+  }
+  .clinic-links {
+    grid-column: 1 / -1;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    gap: 8px;
+    margin: 0;
+  }
+  .clinic-links a {
+    height: 44px;
+    flex-shrink: 0;
+    justify-content: flex-start;
+    padding-left: 17px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    border-radius: 5px;
+    background: transparent;
+  }
+  .clinic-links a:after {
+    display: none;
+  }
+  .clinic-links a[aria-current="page"] {
+    background: var(--clinic-sky);
+    color: var(--clinic-ink);
+    font-weight: 700;
+  }
+  .clinic-links a:hover {
+    background: #006b6c;
+    color: #fff;
+  }
+  .clinic-links a[aria-current="page"]:hover {
+    background: #d4f0fa;
+    color: var(--clinic-ink);
+  }
+  .clinic-nav:after {
+    content: "Ärztliche\a Einsatzplanung";
+    white-space: pre-line;
+    margin-top: 24px;
+    flex-shrink: 0;
+    border-top: 1px solid #ffffff40;
+    padding-top: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #daf1f4;
+  }
+  .clinic-auth {
+    justify-content: flex-start;
+  }
+  .clinic-main {
+    width: calc(100% - 216px);
+    margin-left: 216px;
+    padding: 38px 40px 64px;
+  }
+}
+@media (max-width: 1023px) {
+  .clinic-header > div {
+    padding: 8px 20px;
+  }
+  .clinic-main {
+    padding: 24px 20px;
+  }
+  .clinic-month h2 {
+    font-size: 44px;
+  }
+  .clinic-links a {
+    color: #fff;
+  }
+  .clinic-links a[aria-current="page"] {
+    background: #ffffff20;
+  }
+  .clinic-links a:after {
+    background: var(--clinic-sky);
+  }
+}
+@media (max-width: 639px) {
+  .clinic-header > div {
+    padding: 4px 16px;
+  }
+  .clinic-nav > div:first-child {
+    gap: 8px;
+  }
+  .clinic-brand h1 {
+    font-size: 20px;
+  }
+  .clinic-brand > span {
+    width: 30px;
+    height: 30px;
+  }
+  .clinic-main {
+    padding: 22px 16px 40px;
+  }
+  .clinic-month > div:first-child {
+    padding: 0 0 20px;
+    align-items: flex-end;
+  }
+  .clinic-month > div:first-child > div {
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+  .clinic-month h2 {
+    font-size: 36px;
+    letter-spacing: -1px;
+    width: 100%;
+    flex-basis: 100%;
+    margin: 0 0 12px;
+  }
+  .clinic-month button[aria-label$="Monat"] {
+    width: 38px;
+    height: 38px;
+  }
+  .clinic-month > div:nth-child(2) {
+    padding: 14px 0;
+  }
+  .clinic-month [aria-label="Kalenderansicht"] button {
+    min-height: 38px;
+  }
+  .clinic-month [aria-label="Kalenderaktionen"] {
+    gap: 4px;
+  }
+  .clinic-month [aria-label="Kalenderaktionen"] button {
+    font-size: 11px;
+    height: 52px;
+    padding-inline: 4px;
+  }
+  .clinic-roster {
+    font-size: 13px;
+  }
+  .clinic-roster td {
+    height: 41px;
+  }
+  .clinic-roster th:first-child,
+  .clinic-roster tbody tr > td:first-child {
+    min-width: 72px;
+    width: 72px;
+    padding: 6px;
+  }
+  .clinic-roster tbody tr > td:first-child span {
+    gap: 4px;
+  }
+}
