@@ -15,7 +15,9 @@ npm run db:migrate
 npm run dev
 ```
 
-Commands can also run directly with `nix develop --command npm <command>`. Do not use a system Node installation for dependencies: native SQLite bindings must match the flake's Node ABI. If dependencies were installed with another Node version, run `npm ci` inside the flake again.
+`npm run dev` explicitly launches Next through the flake's Node 24, including when started from a Homebrew-first shell. This prevents `.zshenv` PATH changes from running the server on Node 26 against Node 24's native SQLite module.
+
+Run other commands with `nix develop --command npm <command>`. Do not use a system Node installation for dependencies: native SQLite bindings must match the flake's Node ABI. If dependencies were installed with another Node version, run `npm ci` inside the flake again.
 
 `DATABASE_PATH` defaults to `./data/sqlite.db`. Application startup reads `.env.local`; migration and restore scripts also load the Next.js environment files. `MOCK_EMAIL_FOLDER` writes email previews and MIME messages locally instead of sending SMTP mail. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` and `SMTP_FROM` only when real delivery is intended.
 

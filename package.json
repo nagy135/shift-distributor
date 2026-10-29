@@ -6,7 +6,7 @@
     "node": ">=24.21.0 <25"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "nix develop --command node node_modules/next/dist/bin/next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
