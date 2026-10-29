@@ -48,15 +48,13 @@ export function DoctorList({
   const visibleDisabledEntries = disabledEntries.filter(({ doctor }) =>
     matchesDoctorSearch(doctor, searchQuery),
   );
-  // Keep the comparison scale stable while searching by name.
-  const maximumCount = Math.max(1, ...entries.map(({ count }) => count));
   const isSearching = searchQuery.trim().length > 0;
 
   function renderRow({ doctor, count }: (typeof entries)[number]) {
     return (
       <li
         key={doctor.id}
-        className="grid grid-cols-[minmax(0,1fr)_2.5rem_auto] items-center gap-2 border-b py-3 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_7rem_auto] sm:gap-4"
+        className="grid grid-cols-[minmax(0,1fr)_5rem_4.25rem] items-center gap-2 border-b py-3 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_7.5rem_11.5rem] sm:gap-4"
       >
         <div className="flex min-w-0 items-center gap-2.5">
           <span
@@ -79,43 +77,20 @@ export function DoctorList({
             </span>
           )}
         </div>
-        <div
-          className="flex flex-col-reverse items-stretch gap-1.5 sm:flex-row sm:items-center sm:gap-3"
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => onOpenShiftDetails(doctor)}
+          className="h-8 w-full gap-1.5 px-2 shadow-none sm:px-3"
+          aria-label={`Dienste von ${doctor.name}: ${count} ${count === 1 ? "Dienst" : "Dienste"}`}
           title={`${count} ${count === 1 ? "Dienst" : "Dienste"} im ausgewählten Monat`}
         >
-          <div
-            aria-hidden="true"
-            className="h-1 overflow-hidden rounded-full bg-muted sm:flex-1"
-          >
-            <div
-              className="h-full rounded-full"
-              style={{
-                width: `${(count / maximumCount) * 100}%`,
-                backgroundColor: doctor.color || "#a3a3a3",
-              }}
-            />
-          </div>
-          <span className="min-w-7 rounded-md bg-muted px-1.5 py-1 text-center text-xs font-medium tabular-nums">
-            {count}
-            <span className="sr-only">
-              {" "}
-              {count === 1 ? "Dienst" : "Dienste"}
-            </span>
-          </span>
-        </div>
+          <CalendarDays aria-hidden="true" />
+          <span className="hidden sm:inline">Dienste</span>
+          <span className="min-w-4 text-center tabular-nums">{count}</span>
+        </Button>
         <div className="flex items-center justify-end gap-1 sm:gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => onOpenShiftDetails(doctor)}
-            className="size-8 p-0 shadow-none sm:w-auto sm:px-3"
-            aria-label={`Dienste von ${doctor.name}`}
-            title="Dienste"
-          >
-            <CalendarDays aria-hidden="true" />
-            <span className="hidden sm:inline">Dienste</span>
-          </Button>
           <Button
             type="button"
             variant="outline"
@@ -153,7 +128,7 @@ export function DoctorList({
     >
       <div className="flex items-center justify-between gap-3 pb-3">
         <h2 className="text-sm font-semibold">Ärzte</h2>
-        <p role="status" className="text-xs text-muted-foreground tabular-nums">
+        <p role="status" className="text-xs text-muted-foreground">
           {isSearching
             ? `${visibleActiveEntries.length} von ${activeEntries.length} aktiven Ärzten`
             : `${activeEntries.length} ${activeEntries.length === 1 ? "aktiver Arzt" : "aktive Ärzte"}`}
@@ -178,7 +153,7 @@ export function DoctorList({
               className="size-4 group-open:rotate-90"
             />
             Deaktivierte Ärzte
-            <span className="rounded-md bg-muted px-1.5 py-1 tabular-nums">
+            <span className="rounded-md bg-muted px-1.5 py-1">
               {disabledEntries.length}
             </span>
             {isSearching && (
