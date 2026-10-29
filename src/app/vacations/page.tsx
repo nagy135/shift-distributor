@@ -1,6 +1,7 @@
 "use client";
 
 import { useCalendarDateRange } from "@/components/calendar/useCalendarDateRange";
+import { YearSelector } from "@/components/calendar/YearSelector";
 import {
   calendarDateRange,
   vacationRangeChanges,
@@ -86,7 +87,7 @@ export default function VacationsPage() {
   const canEditOwnVacations = user?.role === "doctor" && doctorId != null;
   const canEditVacations = canEditAllVacations || canEditOwnVacations;
   const canViewVacations = canViewAllVacations;
-  const year = new Date().getFullYear();
+  const [year, setYear] = useState(() => new Date().getFullYear());
   const vacationsQueryKey = queryKeys.vacations(year);
   const { data: doctors = [], isLoading: isDoctorsLoading } = useQuery({
     queryKey: ["doctors"],
@@ -289,6 +290,21 @@ export default function VacationsPage() {
     (rangeDates.length > 0 && openDate
       ? calendarDateRange(rangeDates[0], rangeDates[rangeDates.length - 1])
       : null);
+
+  const isSaving =
+    updateMutation.isPending ||
+    approvalMutation.isPending ||
+    denyMutation.isPending;
+  const changeYear = (nextYear: number) => {
+    if (isSaving) return;
+    changeOpenDate(null);
+    setSelectedDate(null);
+    setIsDialogOpen(false);
+    setTableMonth(null);
+    setTableOpenDate(null);
+    setPickerSearchTerm("");
+    setYear(nextYear);
+  };
 
   const visibleVacationDays = useMemo(() => {
     if (selectedDoctorId === ALL_DOCTORS_VALUE) {
@@ -661,6 +677,11 @@ export default function VacationsPage() {
                   : `Wählen Sie eine Farbe und klicken Sie dann auf Tage, um Urlaub für ${year} zu markieren.`}
           </p>
         </div>
+        <YearSelector
+          year={year}
+          onYearChange={changeYear}
+          disabled={isSaving}
+        />
         {canEditVacations && (
           <>
             <VacationColorControls

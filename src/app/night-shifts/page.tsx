@@ -1,6 +1,7 @@
 "use client";
 
 import { useCalendarDateRange } from "@/components/calendar/useCalendarDateRange";
+import { YearSelector } from "@/components/calendar/YearSelector";
 import {
   calendarDateRange,
   nightShiftRangeChanges,
@@ -55,7 +56,7 @@ export default function NightShiftsPage() {
   const { user, isLoading, getSessionGeneration } = useAuth();
   const { doctorsApi, nightShiftsApi } = useApiClient();
   const queryClient = useQueryClient();
-  const year = new Date().getFullYear();
+  const [year, setYear] = useState(() => new Date().getFullYear());
   const canManage = user?.role === "secretary" || isAssigner(user?.role);
   const doctorId = user?.doctorId ?? null;
   const canViewNightShifts = canManage || user?.role === "doctor";
@@ -340,6 +341,16 @@ export default function NightShiftsPage() {
       ? calendarDateRange(rangeDates[0], rangeDates[rangeDates.length - 1])
       : null);
 
+  const changeYear = (nextYear: number) => {
+    if (saveInFlight.current) return;
+    changeOpenDate(null);
+    setMobileInfoDate(null);
+    setTableMonth(null);
+    setTableOpenDate(null);
+    setPickerSearchTerm("");
+    setYear(nextYear);
+  };
+
   if (isLoading) {
     return <div className="text-center">Lädt...</div>;
   }
@@ -366,6 +377,12 @@ export default function NightShiftsPage() {
               : `Hier sehen Sie Ihre Nachtdienste fur ${year}.`}
           </p>
         </div>
+
+        <YearSelector
+          year={year}
+          onYearChange={changeYear}
+          disabled={updateMutation.isPending}
+        />
 
         {canViewNightShifts ? (
           <div className="flex flex-wrap items-center gap-2">
