@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, CalendarClock } from "lucide-react";
+import { Bell } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useAuth } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
@@ -65,15 +66,18 @@ export function Navigation() {
       <div className="flex h-14 items-center justify-between gap-4 sm:h-16">
         <Link
           href="/"
-          aria-label="Dienstplan – zum Kalender"
-          className="clinic-brand inline-flex shrink-0 items-center gap-2.5 rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          aria-label="Main-Kinzig-Kliniken – Dienstplan öffnen"
+          className="clinic-brand inline-flex shrink-0 items-center rounded-md bg-white p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground sm:size-9">
-            <CalendarClock className="size-4 sm:size-5" aria-hidden="true" />
-          </span>
-          <h1 className="text-lg font-bold tracking-tight sm:text-xl">
-            Dienstplan
-          </h1>
+          <Image
+            src="/branding/main-kinzig-kliniken.svg"
+            alt="Main-Kinzig-Kliniken"
+            width={160}
+            height={49}
+            className="h-auto w-24 sm:w-36 lg:w-40"
+            loading="eager"
+            unoptimized
+          />
         </Link>
         <div className="clinic-nav-controls flex h-full items-center gap-1">
           <div className="clinic-links mr-2 hidden h-full items-stretch md:flex">

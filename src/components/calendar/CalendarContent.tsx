@@ -135,9 +135,9 @@ export function CalendarContent({
     <div className="flex flex-col gap-3">
       <Button
         type="button"
-        size="icon"
+        size="sm"
         variant="outline"
-        className="hidden size-8 self-start md:inline-flex"
+        className="hidden self-start md:inline-flex"
         onClick={() => setStatisticsVisible((current) => !current)}
         aria-expanded={statisticsVisible}
         aria-controls="calendar-statistics"
@@ -153,6 +153,7 @@ export function CalendarContent({
         ) : (
           <ChartColumn className="size-4" aria-hidden="true" />
         )}
+        Statistik
       </Button>
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
         <details className="group overflow-hidden rounded-xl border bg-card shadow-sm md:hidden">
