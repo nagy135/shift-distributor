@@ -134,10 +134,11 @@ export function DoctorShiftCounts({
           total,
         };
       })
-      .sort((a, b) => {
-        if (b.total !== a.total) return b.total - a.total;
-        return a.doctor.name.localeCompare(b.doctor.name);
-      });
+      .sort((a, b) =>
+        a.doctor.name.localeCompare(b.doctor.name, "de", {
+          sensitivity: "base",
+        }),
+      );
   }, [displayColumns, doctors, month, shifts, view]);
 
   return (
@@ -151,9 +152,9 @@ export function DoctorShiftCounts({
       {...dragHandlers}
     >
       <table className="w-max min-w-full text-[11px] border-collapse md:text-xs">
-        <thead className="bg-muted/50 border-b border-gray-400">
+        <thead className="border-b-2 border-foreground/70 bg-card">
           <tr>
-            <th className="text-left px-1 py-0.5 whitespace-nowrap border-gray-300 md:px-1.5">
+            <th className="text-left px-1 py-0.5 whitespace-nowrap border-sheet-rule md:px-1.5">
               Arzt
             </th>
             <th className="text-center px-0.5 py-0.5 border-x-1 border-black md:px-1 md:py-0.5">
@@ -164,7 +165,7 @@ export function DoctorShiftCounts({
                 key={column.id}
                 className={cn(
                   "text-center px-0.5 py-0.5 md:px-1 md:py-0.5",
-                  "border-r last:border-r-0 border-gray-300",
+                  "border-r last:border-r-0 border-sheet-rule",
                 )}
               >
                 <span className="flex min-w-[42px] flex-col items-center leading-none md:min-w-[48px]">
@@ -179,21 +180,21 @@ export function DoctorShiftCounts({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-400">
+        <tbody className="divide-y divide-sheet-rule">
           {shiftCounts.map(({ doctor, counts, total }) => (
             <tr key={doctor.id}>
               <td className="px-1 py-0.5 font-medium whitespace-nowrap md:px-1.5 md:py-0.5">
                 {doctor.name}
               </td>
-              <td className="px-0.5 py-0.5 text-center tabular-nums border-x-1 border-black md:px-1 md:py-0.5 font-bold">
+              <td className="px-0.5 py-0.5 text-center border-x-1 border-black md:px-1 md:py-0.5 font-bold">
                 {total}
               </td>
               {displayColumns.map((column) => (
                 <td
                   key={column.id}
                   className={cn(
-                    "px-0.5 py-0.5 text-center tabular-nums md:px-1 md:py-0.5",
-                    "border-r last:border-r-0 border-gray-300",
+                    "px-0.5 py-0.5 text-center md:px-1 md:py-0.5",
+                    "border-r last:border-r-0 border-sheet-rule",
                   )}
                 >
                   {column.id === "ITS" && counts[column.id] !== 0
