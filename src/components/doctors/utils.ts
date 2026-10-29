@@ -53,3 +53,36 @@ export function matchesDoctorSearch(doctor: Doctor, query: string): boolean {
 
   return normalize(doctor.name).includes(normalize(query.trim()));
 }
+
+export type DoctorSort = {
+  key: "name" | "count";
+  direction: "asc" | "desc";
+};
+
+export function sortDoctors(
+  doctors: Doctor[],
+  shifts: Shift[],
+  month: Date,
+  sort: DoctorSort,
+): Doctor[] {
+  const entries = doctors.map((doctor) => ({
+    doctor,
+    count:
+      sort.key === "count" ? getDoctorShiftCount(doctor.id, shifts, month) : 0,
+  }));
+  const compareNames = (left: Doctor, right: Doctor) =>
+    left.name.localeCompare(right.name, "de", { sensitivity: "base" });
+  return entries
+    .sort((left, right) => {
+      const comparison =
+        sort.key === "count"
+          ? left.count - right.count
+          : compareNames(left.doctor, right.doctor);
+      return (
+        (sort.direction === "asc" ? comparison : -comparison) ||
+        compareNames(left.doctor, right.doctor) ||
+        left.doctor.id - right.doctor.id
+      );
+    })
+    .map(({ doctor }) => doctor);
+}

@@ -11,9 +11,17 @@ import type { Doctor, Shift } from "@/lib/api";
 import {
   getDoctorShiftCount,
   matchesDoctorSearch,
+  type DoctorSort,
 } from "@/components/doctors/utils";
 
+import {
+  DoctorSortControls,
+  doctorListGridClassName,
+} from "./DoctorSortControls";
+
 type DoctorListProps = {
+  sort?: DoctorSort;
+  onSortChange?: (sort: DoctorSort) => void;
   doctors: Doctor[];
   shifts: Shift[];
   month: Date;
@@ -26,6 +34,8 @@ type DoctorListProps = {
 };
 
 export function DoctorList({
+  sort,
+  onSortChange,
   doctors,
   shifts,
   month,
@@ -54,7 +64,7 @@ export function DoctorList({
     return (
       <li
         key={doctor.id}
-        className="grid grid-cols-[minmax(0,1fr)_5rem_4.25rem] items-center gap-2 border-b py-3 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_7.5rem_11.5rem] sm:gap-4"
+        className={`${doctorListGridClassName} border-b py-3 last:border-b-0`}
       >
         <div className="flex min-w-0 items-center gap-2.5">
           <span
@@ -134,6 +144,13 @@ export function DoctorList({
             : `${activeEntries.length} ${activeEntries.length === 1 ? "aktiver Arzt" : "aktive Ärzte"}`}
         </p>
       </div>
+      {sort && onSortChange && (
+        <DoctorSortControls
+          sort={sort}
+          onSortChange={onSortChange}
+          alignWithActions
+        />
+      )}
       {visibleActiveEntries.length > 0 ? (
         <ul className="border-t">{visibleActiveEntries.map(renderRow)}</ul>
       ) : (

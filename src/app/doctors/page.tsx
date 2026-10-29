@@ -11,6 +11,7 @@ import { useMonthStore } from "@/lib/month-store";
 import type { Doctor } from "@/lib/api";
 import { useDoctorsQueries } from "@/components/doctors/useDoctorsQueries";
 import { AddDoctorDialog } from "@/components/doctors/AddDoctorDialog";
+import { DoctorSortControls } from "@/components/doctors/DoctorSortControls";
 import { DoctorList } from "@/components/doctors/DoctorList";
 import { DoctorSettingsDialog } from "@/components/doctors/DoctorSettingsDialog";
 import { UnavailableDatesDialog } from "@/components/doctors/UnavailableDatesDialog";
@@ -19,6 +20,8 @@ import { exportDoctorShifts } from "@/components/doctors/export-doctor-shifts";
 import {
   getDoctorShiftCount,
   matchesDoctorSearch,
+  sortDoctors,
+  type DoctorSort,
 } from "@/components/doctors/utils";
 import { useAuth } from "@/lib/auth-client";
 import { isAssigner } from "@/lib/roles";
@@ -33,6 +36,10 @@ export default function DoctorsPage() {
     useState(false);
   const [isColorDialogOpen, setIsColorDialogOpen] = useState(false);
   const [oaOnly, setOaOnly] = useState(false);
+  const [doctorSort, setDoctorSort] = useState<DoctorSort>({
+    key: "name",
+    direction: "asc",
+  });
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
   const { month: selectedMonth, setMonth } = useMonthStore();
@@ -126,44 +133,37 @@ export default function DoctorsPage() {
     SHIFT_TYPES.includes(shift.shiftType as (typeof SHIFT_TYPES)[number]),
   );
 
-  const currentDoctor = useMemo(
-    () => {
-      const doctor = doctors.find((entry) => entry.id === currentDoctorId) ?? null;
+  const currentDoctor = useMemo(() => {
+    const doctor =
+      doctors.find((entry) => entry.id === currentDoctorId) ?? null;
 
-      if (!isShiftAssigner && doctor?.disabled) {
-        return null;
-      }
+    if (!isShiftAssigner && doctor?.disabled) {
+      return null;
+    }
 
-      return doctor;
-    },
-    [currentDoctorId, doctors, isShiftAssigner],
-  );
+    return doctor;
+  }, [currentDoctorId, doctors, isShiftAssigner]);
 
-  const doctorsByShiftCount = useMemo(
-    () => {
-      const list = [...filteredDoctors];
+  const sortedDoctors = useMemo(() => {
+    const list = [...filteredDoctors];
 
-      if (
-        currentDoctor &&
-        !list.some((doctor) => doctor.id === currentDoctor.id)
-      ) {
-        list.push(currentDoctor);
-      }
+    if (
+      !isShiftAssigner &&
+      currentDoctor &&
+      !list.some((doctor) => doctor.id === currentDoctor.id)
+    ) {
+      list.push(currentDoctor);
+    }
 
-      return list.sort((left, right) => {
-        const countDifference =
-          getDoctorShiftCount(right.id, doctorPageShifts, selectedMonth) -
-          getDoctorShiftCount(left.id, doctorPageShifts, selectedMonth);
-
-        if (countDifference !== 0) {
-          return countDifference;
-        }
-
-        return left.name.localeCompare(right.name);
-      });
-    },
-    [currentDoctor, doctorPageShifts, filteredDoctors, selectedMonth],
-  );
+    return sortDoctors(list, doctorPageShifts, selectedMonth, doctorSort);
+  }, [
+    currentDoctor,
+    filteredDoctors,
+    isShiftAssigner,
+    doctorPageShifts,
+    selectedMonth,
+    doctorSort,
+  ]);
 
   useEffect(() => {
     if (!isShiftAssigner) {
@@ -235,7 +235,9 @@ export default function DoctorsPage() {
 
       {isShiftAssigner ? (
         <DoctorList
-          doctors={filteredDoctors}
+          doctors={sortedDoctors}
+          sort={doctorSort}
+          onSortChange={setDoctorSort}
           searchQuery={searchQuery}
           shifts={doctorPageShifts}
           month={selectedMonth}
@@ -249,12 +251,16 @@ export default function DoctorsPage() {
             <div className="mb-4">
               <h2 className="text-lg font-semibold">Ärzteliste</h2>
               <p className="text-sm text-muted-foreground">
-                Die meisten Dienste stehen oben. Ihr Eintrag ist hervorgehoben.
+                Ihr Eintrag ist hervorgehoben.
               </p>
             </div>
 
+            <DoctorSortControls
+              sort={doctorSort}
+              onSortChange={setDoctorSort}
+            />
             <div className="space-y-2">
-              {doctorsByShiftCount.filter((doctor) =>
+              {sortedDoctors.filter((doctor) =>
                 matchesDoctorSearch(doctor, searchQuery),
               ).length === 0 && (
                 <p role="status" className="py-4 text-sm text-muted-foreground">
@@ -262,7 +268,7 @@ export default function DoctorsPage() {
                   an.
                 </p>
               )}
-              {doctorsByShiftCount.map((doctor, index) => {
+              {sortedDoctors.map((doctor, index) => {
                 if (!matchesDoctorSearch(doctor, searchQuery)) return null;
                 const isCurrentDoctor = doctor.id === currentDoctorId;
                 const shiftCount = getDoctorShiftCount(
