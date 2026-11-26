@@ -970,7 +970,7 @@ export default function CalendarPage() {
   ]);
 
   return (
-    <div className="space-y-6">
+    <div className="clinic-page space-y-6 max-sm:space-y-3">
       <CalendarToolbar
         tableView={tableView}
         onTableViewChange={setTableView}

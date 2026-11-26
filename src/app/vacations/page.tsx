@@ -663,9 +663,17 @@ export default function VacationsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-3">
-        <div>
+    <div
+      className="clinic-page clinic-vacations space-y-6 max-sm:space-y-0"
+      data-inline-filters={
+        canEditVacations &&
+        canUseVacationEditor &&
+        canViewVacations &&
+        doctorsWithQuotaIssues.length === 0
+      }
+    >
+      <div className="clinic-year-controls space-y-3 max-sm:space-y-0">
+        <div className="clinic-year-heading">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Urlaub
           </h2>
@@ -685,7 +693,7 @@ export default function VacationsPage() {
           disabled={isSaving}
         />
         {canEditVacations && (
-          <>
+          <div className="clinic-vacation-colors space-y-3 max-sm:space-y-1">
             <VacationColorControls
               canEditAllVacations={canEditAllVacations}
               canUseVacationEditor={canUseVacationEditor}
@@ -693,7 +701,7 @@ export default function VacationsPage() {
               colorCounts={colorCounts}
               onColorSelect={setActiveColor}
             />
-          </>
+          </div>
         )}
         {canEditVacations && (
           <p className="text-xs text-muted-foreground">
@@ -705,7 +713,7 @@ export default function VacationsPage() {
 
       {canApprove && (
         <details className="max-w-sm rounded-md border">
-          <summary className="cursor-pointer px-4 py-3 text-sm font-medium">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-medium max-sm:py-2">
             Genehmigt: {approverStats.approved} | Nicht genehmigt:{" "}
             {approverStats.unapproved}
           </summary>
@@ -759,14 +767,14 @@ export default function VacationsPage() {
       )}
 
       {canViewVacations && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="clinic-vacation-filter flex flex-wrap items-center gap-2">
           <Select
             value={selectedDoctorId}
             onValueChange={setSelectedDoctorId}
             disabled={availableDoctors.length === 0}
           >
             <SelectTrigger
-              className="w-full sm:w-72"
+              className="w-full max-sm:min-w-0 max-sm:px-2 max-sm:text-xs max-sm:data-[size=default]:h-8 sm:w-72"
               aria-label="Arzt auswählen"
             >
               <SelectValue placeholder="Arzt auswählen" />
@@ -797,7 +805,7 @@ export default function VacationsPage() {
         ref={dateRangeSelection.gridRef}
         onPointerDownCapture={dateRangeSelection.onPointerDownCapture}
         onClickCapture={dateRangeSelection.onClickCapture}
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+        className="clinic-year-grid grid grid-cols-1 gap-4 max-sm:gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
       >
         {months.map((month, index) =>
           !isVacationsLoading ? (

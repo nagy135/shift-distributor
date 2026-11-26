@@ -334,7 +334,7 @@ export const VacationMonthCalendar = memo(function VacationMonthCalendar({
           type="button"
           size="icon"
           variant="outline"
-          className="absolute right-3 top-3 z-20 size-8"
+          className="absolute right-3 top-3 z-20 size-8 max-sm:top-2 max-sm:right-2"
           aria-label="Monatstabelle öffnen"
           title="Monatstabelle öffnen"
           onClick={(event) => {

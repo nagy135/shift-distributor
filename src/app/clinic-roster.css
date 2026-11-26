@@ -253,49 +253,134 @@
     background: var(--clinic-sky);
   }
 }
-@media (max-width: 639px) {
+@media (width < 640px) {
   .clinic-header > div {
-    padding: 4px 16px;
+    padding: 0 16px;
   }
   .clinic-nav > div:first-child {
+    height: 47px;
     gap: 8px;
+  }
+  .clinic-brand {
+    padding: 4px 6px;
+  }
+  .clinic-brand img {
+    width: 90px;
   }
   .clinic-main {
     padding: 22px 16px 40px;
   }
+  .clinic-main:has(> .clinic-page) {
+    padding-top: 12px;
+  }
   .clinic-month > div:first-child {
-    padding: 0 0 20px;
-    align-items: flex-end;
+    padding: 0;
+    gap: 8px;
   }
   .clinic-month > div:first-child > div {
-    flex-wrap: wrap;
     gap: 8px;
-    flex: 1;
+  }
+  .clinic-month > div:first-child > div > div {
+    gap: 4px;
   }
   .clinic-month h2 {
-    font-size: 36px;
-    letter-spacing: -1px;
-    width: 100%;
-    flex-basis: 100%;
-    margin: 0 0 12px;
+    flex: 0 1 auto;
+    margin: 0;
+    font-size: clamp(18px, 6.4vw, 25px);
+    letter-spacing: -0.55px;
   }
   .clinic-month button[aria-label$="Monat"] {
-    width: 38px;
-    height: 38px;
+    width: 32px;
+    height: 32px;
   }
   .clinic-month > div:nth-child(2) {
-    padding: 14px 0;
+    padding: 8px 0;
+  }
+  .clinic-month [aria-label="Kalenderansicht"] {
+    padding: 3px;
   }
   .clinic-month [aria-label="Kalenderansicht"] button {
-    min-height: 38px;
+    min-width: 0;
+    min-height: 30px;
   }
   .clinic-month [aria-label="Kalenderaktionen"] {
     gap: 4px;
   }
   .clinic-month [aria-label="Kalenderaktionen"] button {
     font-size: 11px;
-    height: 52px;
-    padding-inline: 4px;
+    height: 38px;
+    gap: 2px;
+    padding-inline: 2px;
+  }
+
+  .clinic-year-controls,
+  .clinic-vacations {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .clinic-vacations > .clinic-year-controls,
+  .clinic-year-heading {
+    display: contents;
+  }
+  .clinic-year-controls > *,
+  .clinic-vacations > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .clinic-year-heading h2 {
+    grid-area: 1 / 1;
+    font-size: 21px;
+  }
+  .clinic-year-heading p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0;
+    font-size: 12px;
+  }
+  .clinic-year-controls > .clinic-year-selector {
+    grid-area: 1 / 2;
+  }
+  .clinic-year-grid [data-slot="calendar"] {
+    padding: 8px;
+  }
+  .clinic-year-grid .rdp-month {
+    gap: 5px;
+  }
+  .clinic-year-grid .rdp-nav {
+    display: none;
+  }
+  .clinic-year-grid .rdp-week {
+    margin-top: 2px;
+  }
+  .clinic-year-grid :is(td.rdp-day, button[data-day]) {
+    aspect-ratio: auto;
+    height: 36px;
+  }
+  .clinic-vacation-colors > div {
+    gap: 8px;
+  }
+  .clinic-vacation-colors button {
+    width: 27px;
+    height: 27px;
+  }
+  .clinic-vacations[data-inline-filters="true"] .clinic-vacation-colors {
+    grid-area: 3 / 1;
+  }
+  .clinic-vacations[data-inline-filters="true"] .clinic-vacation-filter {
+    grid-area: 3 / 2;
+    width: clamp(100px, 30vw, 140px);
+    align-self: start;
+  }
+  .clinic-user-table {
+    font-size: 13px;
+  }
+  .clinic-user-table th {
+    padding: 6px 7px;
+  }
+  .clinic-user-table td:not([colspan]) {
+    padding: 3px 7px;
   }
   .clinic-roster {
     font-size: 13px;

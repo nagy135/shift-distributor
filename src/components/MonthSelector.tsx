@@ -19,7 +19,7 @@ export function MonthSelector({ ariaLabel, children }: Props) {
   return (
     <section
       aria-label={ariaLabel}
-      className="clinic-month space-y-3 sm:space-y-4"
+      className="clinic-month space-y-2 sm:space-y-4"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">

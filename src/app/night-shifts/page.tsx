@@ -367,9 +367,9 @@ export default function NightShiftsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-3">
-        <div>
+    <div className="clinic-page space-y-6 max-sm:space-y-3">
+      <div className="clinic-year-controls space-y-3 max-sm:space-y-0">
+        <div className="clinic-year-heading">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Nachtdienste
           </h2>
@@ -392,7 +392,7 @@ export default function NightShiftsPage() {
               value={selectedDoctorId}
               onValueChange={setSelectedDoctorId}
             >
-              <SelectTrigger className="w-full sm:w-72">
+              <SelectTrigger className="w-full max-sm:data-[size=default]:h-8 sm:w-72">
                 <SelectValue placeholder="Arzt auswahlen" />
               </SelectTrigger>
               <SelectContent>
@@ -412,7 +412,7 @@ export default function NightShiftsPage() {
         ref={dateRangeSelection.gridRef}
         onPointerDownCapture={dateRangeSelection.onPointerDownCapture}
         onClickCapture={dateRangeSelection.onClickCapture}
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+        className="clinic-year-grid grid grid-cols-1 gap-4 max-sm:gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
       >
         {months.map((month, index) =>
           !isNightShiftsLoading ? (

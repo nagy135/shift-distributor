@@ -9,7 +9,7 @@ type Props = {
 };
 
 export const doctorListGridClassName =
-  "grid grid-cols-[minmax(0,1fr)_5rem_4.25rem] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_7.5rem_11.5rem] sm:gap-4";
+  "grid grid-cols-[minmax(0,1fr)_4.25rem_4.25rem] items-center gap-1.5 sm:grid-cols-[minmax(0,1fr)_7.5rem_11.5rem] sm:gap-4";
 
 export function DoctorSortControls({
   sort,
@@ -20,7 +20,7 @@ export function DoctorSortControls({
     <div
       role="group"
       aria-label="Ärzte sortieren"
-      className={`${alignWithActions ? doctorListGridClassName : "flex items-center justify-between gap-2"} border-t py-2`}
+      className={`${alignWithActions ? doctorListGridClassName : "flex items-center justify-between gap-2"} border-t py-2 max-sm:py-0.5`}
     >
       {(
         [

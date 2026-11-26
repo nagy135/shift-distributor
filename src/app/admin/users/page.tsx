@@ -187,10 +187,10 @@ export default function AdminUsersPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="clinic-page space-y-6 max-sm:space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-semibold">Benutzer</h2>
+          <h2 className="text-2xl font-semibold max-sm:text-[21px]">Benutzer</h2>
           <p className="text-sm text-muted-foreground">
             Benutzerrollen und Zugriffe verwalten.
           </p>
@@ -200,7 +200,7 @@ export default function AdminUsersPage() {
       {queryError && <div className="text-sm text-destructive">{queryError}</div>}
 
       <div className="overflow-x-auto rounded-lg border">
-        <table className="min-w-full text-sm">
+        <table className="clinic-user-table min-w-full text-sm">
           <thead className="bg-muted/50 text-muted-foreground">
             <tr>
               <th className="px-4 py-3 text-left font-medium">Email</th>
@@ -240,7 +240,7 @@ export default function AdminUsersPage() {
                     </Select>
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 max-sm:gap-1.5">
                       <Switch
                         checked={row.admin}
                         onCheckedChange={(checked) =>

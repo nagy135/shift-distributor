@@ -155,9 +155,9 @@ export function CalendarContent({
         )}
         Statistik
       </Button>
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
+      <div className="flex flex-col gap-6 max-sm:gap-3 lg:flex-row lg:items-start lg:gap-10">
         <details className="group overflow-hidden rounded-xl border bg-card shadow-sm md:hidden">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-1.5 select-none [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-1.5 select-none max-sm:py-1 [&::-webkit-details-marker]:hidden">
             <div className="flex min-w-0 items-center gap-2">
               <ChartColumn
                 className="size-4 text-muted-foreground"
@@ -165,7 +165,7 @@ export function CalendarContent({
               />
               <p className="text-sm font-semibold leading-none">Statistik</p>
             </div>
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full border bg-background text-muted-foreground transition-transform duration-200 group-open:rotate-180">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full border bg-background text-muted-foreground transition-transform duration-200 group-open:rotate-180 max-sm:size-7">
               <ChevronDown className="size-4" />
             </span>
           </summary>

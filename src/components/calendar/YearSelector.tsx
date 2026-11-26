@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { parseYear } from "@/lib/dates";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 
 type YearSelectorProps = {
   year: number;
@@ -14,11 +14,12 @@ export function YearSelector({
   disabled = false,
 }: YearSelectorProps) {
   const currentYear = new Date().getFullYear();
+  const isCurrentYear = year === currentYear;
 
   return (
     <section
       aria-label="Jahresauswahl"
-      className="flex flex-wrap items-center justify-between gap-2"
+      className="clinic-year-selector flex flex-wrap items-center justify-between gap-2 max-sm:flex-nowrap"
     >
       <div className="flex items-center gap-2 sm:gap-3">
         <div className="flex shrink-0 items-center rounded-md border bg-card">
@@ -49,7 +50,7 @@ export function YearSelector({
           </Button>
         </div>
         <h3
-          className="text-xl font-bold tracking-tight sm:text-2xl"
+          className="text-base font-bold tracking-tight sm:text-2xl"
           aria-live="polite"
         >
           {year}
@@ -59,11 +60,15 @@ export function YearSelector({
         type="button"
         variant="outline"
         size="sm"
-        className="shadow-none sm:h-9"
-        disabled={disabled || year === currentYear}
+        className={`shadow-none max-sm:size-8 max-sm:p-0 sm:h-9 ${isCurrentYear ? "max-sm:hidden" : ""}`}
+        disabled={disabled || isCurrentYear}
+        title="Aktuelles Jahr"
         onClick={() => onYearChange(currentYear)}
       >
-        Aktuelles Jahr
+        <span className="sm:hidden">
+          <CalendarDays aria-hidden="true" />
+        </span>
+        <span className="max-sm:sr-only">Aktuelles Jahr</span>
       </Button>
     </section>
   );

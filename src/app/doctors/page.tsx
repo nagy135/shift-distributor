@@ -172,13 +172,13 @@ export default function DoctorsPage() {
   }, [currentDoctor, isShiftAssigner]);
 
   return (
-    <div className="space-y-6">
+    <div className="clinic-page space-y-6 max-sm:space-y-3">
       <MonthSelector ariaLabel="Ärztesteuerung">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative w-full sm:mr-auto sm:max-w-sm">
+        <div className="flex flex-wrap items-center gap-3 max-sm:gap-2">
+          <div className="relative w-full max-sm:w-auto max-sm:flex-[1_1_116px] sm:mr-auto sm:max-w-sm">
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground max-sm:left-2"
             />
             <Input
               ref={searchInputRef}
@@ -187,7 +187,7 @@ export default function DoctorsPage() {
               placeholder="Name suchen …"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              className="h-9 pr-9 pl-9 [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-9 pr-9 pl-9 max-sm:h-8 max-sm:pr-8 max-sm:pl-7 max-sm:text-[13px] [&::-webkit-search-cancel-button]:appearance-none"
             />
             {searchQuery && (
               <Button
@@ -205,7 +205,7 @@ export default function DoctorsPage() {
               </Button>
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 max-sm:gap-1">
             <Label htmlFor="doctor-oa-filter" className="cursor-pointer">
               OA
             </Label>
@@ -218,7 +218,7 @@ export default function DoctorsPage() {
           {isShiftAssigner && (
             <Button
               size="sm"
-              className="ml-auto sm:ml-0"
+              className="ml-auto max-sm:ml-0 max-sm:px-2 max-sm:text-xs sm:ml-0"
               onClick={() => setIsAddDialogOpen(true)}
             >
               Arzt hinzufügen
@@ -246,9 +246,9 @@ export default function DoctorsPage() {
           onOpenSettings={openColorDialog}
         />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
-          <section className="rounded-lg border bg-card p-4">
-            <div className="mb-4">
+        <div className="grid gap-6 max-sm:gap-3 lg:grid-cols-[280px_minmax(0,1fr)]">
+          <section className="rounded-lg border bg-card p-4 max-sm:p-2">
+            <div className="mb-4 max-sm:mb-2">
               <h2 className="text-lg font-semibold">Ärzteliste</h2>
               <p className="text-sm text-muted-foreground">
                 Ihr Eintrag ist hervorgehoben.
@@ -259,7 +259,7 @@ export default function DoctorsPage() {
               sort={doctorSort}
               onSortChange={setDoctorSort}
             />
-            <div className="space-y-2">
+            <div className="space-y-2 max-sm:space-y-1">
               {sortedDoctors.filter((doctor) =>
                 matchesDoctorSearch(doctor, searchQuery),
               ).length === 0 && (
@@ -280,7 +280,7 @@ export default function DoctorsPage() {
                 return (
                   <div
                     key={doctor.id}
-                    className={`flex items-center justify-between rounded-md border px-3 py-2 text-sm ${isCurrentDoctor ? "border-primary bg-primary/10" : "bg-background"}`}
+                    className={`flex items-center justify-between rounded-md border px-3 py-2 text-sm max-sm:px-2 max-sm:py-1 ${isCurrentDoctor ? "border-primary bg-primary/10" : "bg-background"}`}
                   >
                     <div className="flex items-center gap-3">
                       <span className="w-5 text-xs text-muted-foreground">
@@ -302,7 +302,7 @@ export default function DoctorsPage() {
             </div>
           </section>
 
-          <section className="space-y-4">
+          <section className="space-y-4 max-sm:space-y-2">
             <div>
               <h2 className="text-lg font-semibold">Meine Angaben</h2>
               <p className="text-sm text-muted-foreground">

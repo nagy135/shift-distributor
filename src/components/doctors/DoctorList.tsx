@@ -64,7 +64,7 @@ export function DoctorList({
     return (
       <li
         key={doctor.id}
-        className={`${doctorListGridClassName} border-b py-3 last:border-b-0`}
+        className={`${doctorListGridClassName} border-b py-3 last:border-b-0 max-sm:py-[3px]`}
       >
         <div className="flex min-w-0 items-center gap-2.5">
           <span
@@ -134,9 +134,9 @@ export function DoctorList({
   return (
     <section
       aria-label="Dienstübersicht der Ärzte"
-      className="rounded-xl border bg-card p-3 sm:p-4"
+      className="rounded-xl border bg-card p-2 sm:p-4"
     >
-      <div className="flex items-center justify-between gap-3 pb-3">
+      <div className="flex items-center justify-between gap-3 pb-3 max-sm:pb-1.5">
         <h2 className="text-sm font-semibold">Ärzte</h2>
         <p role="status" className="text-xs text-muted-foreground">
           {isSearching
@@ -163,7 +163,7 @@ export function DoctorList({
         </p>
       )}
       {disabledEntries.length > 0 && (
-        <details className="group mt-3 border-t pt-3">
+        <details className="group mt-3 border-t pt-3 max-sm:mt-1.5 max-sm:pt-1">
           <summary className="flex min-h-8 cursor-pointer list-none flex-wrap items-center gap-2 rounded-sm text-xs text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
             <ChevronRight
               aria-hidden="true"
