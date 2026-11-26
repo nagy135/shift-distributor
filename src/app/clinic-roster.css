@@ -133,7 +133,7 @@
 .clinic-roster tbody tr.bg-weekend > td:first-child {
   background: var(--weekend);
 }
-.clinic-roster tbody tr > td:first-child span {
+.clinic-roster .clinic-roster-date {
   gap: 8px;
 }
 .clinic-roster td:hover:not(:first-child) {
@@ -303,13 +303,63 @@
   .clinic-roster td {
     height: 41px;
   }
-  .clinic-roster th:first-child,
-  .clinic-roster tbody tr > td:first-child {
+  .clinic-roster:not(.clinic-roster-compact) th:first-child,
+  .clinic-roster:not(.clinic-roster-compact) tbody tr > td:first-child {
     min-width: 72px;
     width: 72px;
     padding: 6px;
   }
-  .clinic-roster tbody tr > td:first-child span {
+  .clinic-roster .clinic-roster-date {
     gap: 4px;
+  }
+
+  .clinic-roster-compact {
+    line-height: 18px;
+  }
+  .clinic-roster-compact th {
+    height: auto;
+    padding: 4px 6px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .clinic-roster-compact th:not(:first-child) {
+    min-width: 84px;
+  }
+  .clinic-roster-compact th[data-shift="night"] {
+    min-width: 90px;
+  }
+  .clinic-roster-compact th[data-shift="17shift"] {
+    min-width: 98px;
+  }
+  .clinic-roster-compact th[data-shift="oa"] {
+    min-width: 48px;
+  }
+  .clinic-roster-compact td {
+    height: auto;
+    min-width: 0;
+    padding: 2px 6px;
+  }
+  .clinic-roster-compact th:first-child,
+  .clinic-roster-compact tbody tr > td:first-child {
+    width: auto;
+    min-width: 0;
+    padding-inline: 0;
+    text-align: center;
+  }
+  .clinic-roster-compact tbody tr > td:first-child {
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .clinic-roster-compact .clinic-roster-date {
+    gap: 3px;
+  }
+  .clinic-roster-compact .clinic-roster-date > span {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+  .clinic-roster-compact .clinic-roster-date > span:first-child {
+    width: 17px;
   }
 }

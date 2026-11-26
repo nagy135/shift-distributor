@@ -48,7 +48,7 @@ function DefaultDateCellContent({
   isWeekend,
 }: MonthlyTableRowContext) {
   return (
-    <span className="inline-flex items-baseline gap-1.5">
+    <span className="clinic-roster-date inline-flex items-baseline gap-1.5">
       <span className="w-7 text-right text-[15px] font-bold">
         {format(date, "d.", { locale: de })}
       </span>

@@ -477,11 +477,13 @@ export function MonthlyShiftTable({
       month={month}
       wrapperRef={wrapperRef}
       containerRef={containerRef}
+      tableClassName="clinic-roster-compact"
       headerCells={
         <>
           {columns.map((column, index) => (
             <th
               key={column.id}
+              data-shift={column.id}
               className={cn(
                 "py-2 text-center",
                 index === 0
