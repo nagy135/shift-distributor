@@ -44,6 +44,11 @@ export function parseAdminFlag(value: unknown): boolean {
   return value;
 }
 
+export function parseApprovedFlag(value: unknown): boolean {
+  requireValue(typeof value === "boolean", "Ungültiger Freischaltungsstatus.");
+  return value;
+}
+
 export function parseDoctorId(value: unknown): number | null {
   if (value === null) return null;
   const doctorId = Number(value);
@@ -85,6 +90,7 @@ export function selectAdminUser(userId: number) {
       admin: users.admin,
       doctorId: users.doctorId,
       doctorName: doctors.name,
+      approved: users.approved,
       lastOnlineAt: users.lastOnlineAt,
       createdAt: users.createdAt,
     })

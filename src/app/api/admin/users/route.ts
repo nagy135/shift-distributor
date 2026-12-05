@@ -29,6 +29,7 @@ export async function GET(request: NextRequest) {
         admin: users.admin,
         doctorId: users.doctorId,
         doctorName: doctors.name,
+        approved: users.approved,
         lastOnlineAt: users.lastOnlineAt,
         createdAt: users.createdAt,
       })
@@ -55,7 +56,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// Accounts are created by admins only; there is no public registration.
+// Admin-created accounts are approved immediately.
 export async function POST(request: NextRequest) {
   try {
     await requireAdmin(request);
@@ -81,7 +82,7 @@ export async function POST(request: NextRequest) {
 
     const created = db
       .insert(users)
-      .values({ email, passwordHash, role, admin, doctorId })
+      .values({ email, passwordHash, role, admin, doctorId, approved: true })
       .returning({ id: users.id })
       .get();
 

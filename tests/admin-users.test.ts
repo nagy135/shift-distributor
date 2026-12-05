@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { existsSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 import { NextRequest } from "next/server";
@@ -11,10 +13,18 @@ import { signAccessToken } from "../src/lib/auth";
 import * as adminUsers from "../src/app/api/admin/users/route";
 import * as adminUser from "../src/app/api/admin/users/[id]/route";
 import * as adminPassword from "../src/app/api/admin/users/[id]/password/route";
+import * as register from "../src/app/api/auth/register/route";
+import * as login from "../src/app/api/auth/login/route";
+import { getUserFromAuthHeader } from "../src/lib/authz";
+import { notifyAdminsOfPendingRegistration } from "../src/lib/server/registration-emails";
 
 const require = createRequire(import.meta.url);
 require("../scripts/migrate.cjs").migrateDatabase(db.$client);
 process.env.JWT_SECRET = "isolated-test-secret-never-used-in-production";
+const mockMailFolder = mkdtempSync(join(tmpdir(), "shift-distributor-mail-"));
+process.env.MOCK_EMAIL_FOLDER = mockMailFolder;
+process.env.APP_URL = "https://roster.example.invalid/";
+test.after(() => rmSync(mockMailFolder, { recursive: true, force: true }));
 
 const doctor = db
   .insert(doctors)
@@ -27,6 +37,7 @@ const admin = db
     email: "admin@example.invalid",
     passwordHash: "unused",
     admin: true,
+    approved: true,
   })
   .returning()
   .get()!;
@@ -36,6 +47,7 @@ const planner = db
     email: "planner@example.invalid",
     passwordHash: "unused",
     role: "shift_assigner",
+    approved: true,
   })
   .returning()
   .get()!;
@@ -60,9 +72,102 @@ const params = (id: number) => ({
   params: Promise.resolve({ id: String(id) }),
 });
 
-test("public self-registration no longer exists", () => {
-  assert.equal(existsSync("src/app/api/auth/register/route.ts"), false);
-  assert.equal(existsSync("src/app/register/page.tsx"), false);
+function anonymous(path: string, body: unknown) {
+  return new NextRequest(`http://localhost${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+test("self-registration creates a locked account until an admin approves it", async () => {
+  const response = await register.POST(
+    anonymous("/api/auth/register", {
+      email: "Pending@Example.invalid",
+      password: "secret-pw",
+    }),
+  );
+  assert.equal(response.status, 201);
+  assert.deepEqual(await response.json(), { pendingApproval: true });
+
+  const pending = db
+    .select()
+    .from(users)
+    .where(eq(users.email, "pending@example.invalid"))
+    .get()!;
+  assert.equal(pending.approved, false);
+  assert.equal(pending.admin, false);
+  assert.equal(pending.role, "doctor");
+
+  const blockedLogin = await login.POST(
+    anonymous("/api/auth/login", {
+      email: "pending@example.invalid",
+      password: "secret-pw",
+    }),
+  );
+  assert.equal(blockedLogin.status, 403);
+  assert.equal((await blockedLogin.json()).code, "PENDING_APPROVAL");
+
+  const token = `Bearer ${signAccessToken(pending)}`;
+  assert.equal(await getUserFromAuthHeader(token), null);
+
+  const listed = await (
+    await adminUsers.GET(request("/api/admin/users", admin))
+  ).json();
+  assert.equal(
+    listed.find((row: { id: number }) => row.id === pending.id).approved,
+    false,
+  );
+
+  const approved = await adminUser.PATCH(
+    request(`/api/admin/users/${pending.id}`, admin, "PATCH", {
+      approved: true,
+    }),
+    params(pending.id),
+  );
+  assert.equal(approved.status, 200);
+  assert.equal((await approved.json()).approved, true);
+  assert.equal((await getUserFromAuthHeader(token))?.id, pending.id);
+});
+
+test("registration rejects short passwords and duplicate emails", async () => {
+  const short = await register.POST(
+    anonymous("/api/auth/register", {
+      email: "short@example.invalid",
+      password: "1234567",
+    }),
+  );
+  assert.equal(short.status, 400);
+
+  const duplicate = await register.POST(
+    anonymous("/api/auth/register", {
+      email: "ADMIN@example.invalid",
+      password: "long-enough",
+    }),
+  );
+  assert.equal(duplicate.status, 409);
+});
+
+test("approved admins are emailed about pending registrations", async () => {
+  db.insert(users)
+    .values({
+      email: "unapproved-admin@example.invalid",
+      passwordHash: "unused",
+      admin: true,
+    })
+    .run();
+  const folder = join(mockMailFolder, "admin-notifications");
+  rmSync(folder, { recursive: true, force: true });
+
+  await notifyAdminsOfPendingRegistration("newcomer@example.invalid");
+
+  const files = readdirSync(folder);
+  assert.equal(files.length, 1);
+  assert.match(files[0], /admin@example\.invalid\.md$/);
+  const mail = readFileSync(join(folder, files[0]), "utf8");
+  assert.match(mail, /To: admin@example\.invalid/);
+  assert.match(mail, /newcomer@example\.invalid/);
+  assert.match(mail, /https:\/\/roster\.example\.invalid\/admin\/users/);
 });
 
 test("admins create accounts with role, doctor link and a usable password", async () => {

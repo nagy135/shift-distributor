@@ -35,6 +35,7 @@ const linkedUser = db
     passwordHash: "unused",
     role: "doctor",
     doctorId: doctor.id,
+    approved: true,
   })
   .returning()
   .get()!;
@@ -44,6 +45,7 @@ const assigner = db
     email: "assigner@example.invalid",
     passwordHash: "unused",
     role: "shift_assigner",
+    approved: true,
   })
   .returning()
   .get()!;
@@ -159,6 +161,7 @@ test("night-shift ranges save atomically with role checks and stale-version prot
       email: "secretary@example.invalid",
       passwordHash: "unused",
       role: "secretary",
+      approved: true,
     })
     .returning()
     .get()!;

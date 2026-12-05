@@ -70,7 +70,14 @@ export default function AdminUsersPage() {
     }
   }, [canManage, isLoading, router]);
 
-  const users = usersQuery.data ?? [];
+  const users = useMemo(
+    () =>
+      (usersQuery.data ?? [])
+        .slice()
+        .sort((left, right) => Number(left.approved) - Number(right.approved)),
+    [usersQuery.data],
+  );
+  const pendingCount = users.filter((row) => !row.approved).length;
   const doctors = doctorsQuery.data ?? [];
   const queryError = useMemo(() => {
     if (error) {
@@ -138,6 +145,24 @@ export default function AdminUsersPage() {
     } catch (updateError) {
       console.error(updateError);
       setError("Admin-Status konnte nicht aktualisiert werden");
+    } finally {
+      setBusyUserId(null);
+    }
+  };
+
+  const handleApprove = async (row: AdminUser) => {
+    setBusyUserId(row.id);
+    setError(null);
+
+    try {
+      await updateUserMutation.mutateAsync({
+        userId: row.id,
+        payload: { approved: true },
+      });
+      toast.success(`${row.email} freigeschaltet`);
+    } catch (approveError) {
+      console.error(approveError);
+      setError("Benutzer konnte nicht freigeschaltet werden");
     } finally {
       setBusyUserId(null);
     }
@@ -230,6 +255,23 @@ export default function AdminUsersPage() {
         <div className="text-sm text-destructive">{queryError}</div>
       )}
 
+      {pendingCount > 0 && (
+        <div
+          role="status"
+          className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200"
+        >
+          <p className="font-medium">
+            {pendingCount === 1
+              ? "1 Benutzer wartet auf Freischaltung."
+              : `${pendingCount} Benutzer warten auf Freischaltung.`}
+          </p>
+          <p className="text-xs opacity-80">
+            Die markierten Zeilen stehen oben. „Freischalten“ finden Sie in der
+            Spalte Aktionen ganz rechts.
+          </p>
+        </div>
+      )}
+
       <div className="overflow-x-auto rounded-lg border">
         <table className="clinic-user-table min-w-full text-sm">
           <thead className="bg-muted/50 text-muted-foreground">
@@ -248,7 +290,14 @@ export default function AdminUsersPage() {
               const isBusy = busyUserId === row.id;
 
               return (
-                <tr key={row.id} className="border-t">
+                <tr
+                  key={row.id}
+                  className={
+                    row.approved
+                      ? "border-t"
+                      : "border-t bg-amber-50 dark:bg-amber-500/10"
+                  }
+                >
                   <td className="px-4 py-3">{row.email}</td>
                   <td className="px-4 py-3">
                     <Select
@@ -307,33 +356,49 @@ export default function AdminUsersPage() {
                     )}
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex flex-col gap-1">
-                      <span
-                        className={`inline-flex w-fit items-center gap-2 rounded-full px-2 py-1 text-xs font-medium ${
-                          row.isOnline
-                            ? "bg-emerald-500/15 text-emerald-700"
-                            : "bg-muted text-muted-foreground"
-                        }`}
-                      >
+                    {!row.approved ? (
+                      <span className="inline-flex w-fit items-center gap-2 rounded-full bg-amber-500/15 px-2 py-1 text-xs font-medium text-amber-800 dark:text-amber-200">
+                        <span className="h-2 w-2 rounded-full bg-amber-500" />
+                        Wartet auf Freischaltung
+                      </span>
+                    ) : (
+                      <div className="flex flex-col gap-1">
                         <span
-                          className={`h-2 w-2 rounded-full ${
+                          className={`inline-flex w-fit items-center gap-2 rounded-full px-2 py-1 text-xs font-medium ${
                             row.isOnline
-                              ? "bg-emerald-500"
-                              : "bg-muted-foreground/50"
+                              ? "bg-emerald-500/15 text-emerald-700"
+                              : "bg-muted text-muted-foreground"
                           }`}
-                        />
-                        {row.isOnline ? "Online" : "Offline"}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        {row.isOnline
-                          ? "In den letzten 30 Sek. aktiv"
-                          : formatLastOnline(row.lastOnlineAt)}
-                      </span>
-                    </div>
+                        >
+                          <span
+                            className={`h-2 w-2 rounded-full ${
+                              row.isOnline
+                                ? "bg-emerald-500"
+                                : "bg-muted-foreground/50"
+                            }`}
+                          />
+                          {row.isOnline ? "Online" : "Offline"}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          {row.isOnline
+                            ? "In den letzten 30 Sek. aktiv"
+                            : formatLastOnline(row.lastOnlineAt)}
+                        </span>
+                      </div>
+                    )}
                   </td>
                   <td className="px-4 py-3">{formatDate(row.createdAt)}</td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex justify-end gap-2">
+                      {!row.approved && (
+                        <Button
+                          size="sm"
+                          onClick={() => void handleApprove(row)}
+                          disabled={isBusy}
+                        >
+                          Freischalten
+                        </Button>
+                      )}
                       <Button
                         variant="outline"
                         size="sm"

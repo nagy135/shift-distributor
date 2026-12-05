@@ -19,7 +19,7 @@ npm run dev
 
 Run other commands with `nix develop --command npm <command>`. Do not use a system Node installation for dependencies: native SQLite bindings must match the flake's Node ABI. If dependencies were installed with another Node version, run `npm ci` inside the flake again.
 
-`DATABASE_PATH` defaults to `./data/sqlite.db`. Application startup reads `.env.local`; migration and restore scripts also load the Next.js environment files. `MOCK_EMAIL_FOLDER` writes email previews and MIME messages locally instead of sending SMTP mail. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` and `SMTP_FROM` only when real delivery is intended.
+`DATABASE_PATH` defaults to `./data/sqlite.db`. Application startup reads `.env.local`; migration and restore scripts also load the Next.js environment files. `MOCK_EMAIL_FOLDER` writes email previews and MIME messages locally instead of sending SMTP mail. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` and `SMTP_FROM` only when real delivery is intended. `APP_URL` sets the public base URL for the approval link in admin notification emails; without it the email omits the link.
 
 ```sh
 npm run check        # ESLint, TypeScript, regression tests and production build
@@ -68,6 +68,8 @@ The original maintenance risks were duplicated scheduling rules, annual delete-a
 | Migration and restore operations | `scripts/migrate.cjs`, `scripts/restore.cjs` | Apply the journal explicitly and restore only to new working files. |
 
 API routes authenticate, parse inputs and delegate mutations to domain services. Database constraints enforce unique assignment slots and absence dates. Assignment versions return HTTP 409 when another editor has changed a slot. Clients preserve the editor on failed saves so users can review or retry.
+
+Self-registered accounts stay locked until an admin approves them on the users page; login and API access are refused while pending, and approved admins are emailed about each new registration. Admins can also create accounts directly and set a temporary password for users who forgot theirs.
 
 New doctor vacation entries require secretary approval. A category change returns an entry to pending; editing an unchanged entry preserves its approval. Approval and denial notifications are written atomically and repeated decisions do not duplicate notifications. Approved absences participate in planning conflicts; planners can still make explicit manual overrides after reviewing warnings.
 

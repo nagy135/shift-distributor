@@ -6,6 +6,7 @@ import type { UserRole } from "@/lib/roles";
 import { apiError, readBody, requireValue } from "@/lib/server/errors";
 import {
   parseAdminFlag,
+  parseApprovedFlag,
   parseDoctorId,
   parseRole,
   parseUserId,
@@ -25,6 +26,7 @@ export async function PATCH(
       role?: UserRole;
       admin?: boolean;
       doctorId?: number | null;
+      approved?: boolean;
     } = {};
 
     if (Object.hasOwn(body, "role")) updates.role = parseRole(body.role);
@@ -32,6 +34,8 @@ export async function PATCH(
       updates.admin = parseAdminFlag(body.admin);
     if (Object.hasOwn(body, "doctorId"))
       updates.doctorId = parseDoctorId(body.doctorId);
+    if (Object.hasOwn(body, "approved"))
+      updates.approved = parseApprovedFlag(body.approved);
 
     requireValue(
       Object.keys(updates).length > 0,

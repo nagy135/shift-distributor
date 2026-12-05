@@ -112,6 +112,7 @@ export interface AdminUser {
   admin: boolean;
   doctorId?: number | null;
   doctorName?: string | null;
+  approved: boolean;
   lastOnlineAt?: number | string | null;
   isOnline?: boolean;
   createdAt?: number | string | null;

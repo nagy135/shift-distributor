@@ -1,5 +1,6 @@
 "use client";
 
+import { ApiError } from "@/lib/api-error";
 import type { UserRole } from "@/lib/roles";
 import { useQueryClient } from "@tanstack/react-query";
 import React, {
@@ -36,6 +37,7 @@ type AuthContextValue = {
   clearAuth: () => void;
   getSessionGeneration: () => number;
   login: (email: string, password: string) => Promise<void>;
+  register: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 };
 
@@ -46,7 +48,14 @@ async function fetchJson<T>(
   init?: RequestInit,
 ): Promise<T> {
   const res = await fetch(input, init);
-  if (!res.ok) throw new Error(await res.text());
+  if (!res.ok) {
+    const body = await res.json().catch(() => null);
+    throw new ApiError(
+      body?.error ?? "Request failed",
+      res.status,
+      body?.code ?? "REQUEST_FAILED",
+    );
+  }
   return res.json();
 }
 
@@ -150,6 +159,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
     [clearAuth, loadMe],
   );
+  const register = useCallback(async (email: string, password: string) => {
+    // New accounts wait for admin approval, so there is no login here.
+    await fetchJson("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+  }, []);
   const logout = useCallback(async () => {
     clearAuth();
     await fetchJson("/api/auth/logout", { method: "POST" });
@@ -163,6 +180,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       refreshAccessToken,
       clearAuth,
       login,
+      register,
       logout,
       getSessionGeneration,
     }),
@@ -174,6 +192,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       refreshAccessToken,
       clearAuth,
       login,
+      register,
       logout,
       getSessionGeneration,
     ],

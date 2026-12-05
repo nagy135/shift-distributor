@@ -145,6 +145,10 @@ export const users = sqliteTable("users", {
     .default(sql`0`)
     .notNull(),
   doctorId: integer("doctor_id").references(() => doctors.id),
+  // Self-registered accounts stay locked until an admin approves them.
+  approved: integer("approved", { mode: "boolean" })
+    .default(sql`0`)
+    .notNull(),
   createdAt: integer("created_at", { mode: "timestamp" }).$defaultFn(
     () => new Date(),
   ),

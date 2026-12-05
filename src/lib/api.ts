@@ -330,7 +330,12 @@ export function createApiClient(apiFetch: ApiFetch = fetch) {
     },
     update: async (
       userId: number,
-      payload: { role?: UserRole; admin?: boolean; doctorId?: number | null },
+      payload: {
+        role?: UserRole;
+        admin?: boolean;
+        doctorId?: number | null;
+        approved?: boolean;
+      },
     ): Promise<AdminUser> => {
       const response = await apiFetch(`/api/admin/users/${userId}`, {
         method: "PATCH",

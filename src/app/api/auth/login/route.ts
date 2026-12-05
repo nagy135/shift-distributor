@@ -43,6 +43,16 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    if (!user.approved) {
+      return new Response(
+        JSON.stringify({
+          error: "Ihr Konto wartet auf Freischaltung durch die Administration.",
+          code: "PENDING_APPROVAL",
+        }),
+        { status: 403 },
+      );
+    }
+
     const payload = { id: user.id, email: user.email };
     const accessToken = signAccessToken(payload);
     const refreshToken = signRefreshToken(payload);

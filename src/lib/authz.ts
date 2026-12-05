@@ -30,13 +30,14 @@ export async function getUserFromAuthHeader(
       role: users.role,
       admin: users.admin,
       doctorId: users.doctorId,
+      approved: users.approved,
       lastOnlineAt: users.lastOnlineAt,
     })
     .from(users)
     .where(eq(users.id, payload.id))
     .get();
 
-  if (!user) return null;
+  if (!user || !user.approved) return null;
 
   const shouldUpdateLastOnlineAt =
     !user.lastOnlineAt ||
