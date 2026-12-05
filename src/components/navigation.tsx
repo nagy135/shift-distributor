@@ -244,28 +244,6 @@ export function Navigation() {
           <ProfileModal open={profileOpen} onOpenChange={setProfileOpen} />
         </div>
       </div>
-
-      {!user && (
-        <div className="clinic-auth flex items-center justify-end gap-2 border-t py-2">
-          <div className="flex items-center gap-3">
-            {pathname === "/login" ? (
-              <Link
-                href="/register"
-                className="text-sm border-2 border-primary bg-primary/5 px-3 py-2 rounded-md"
-              >
-                Registrieren
-              </Link>
-            ) : (
-              <Link
-                href="/login"
-                className="text-sm border-2 border-primary bg-primary/5 px-3 py-2 rounded-md"
-              >
-                Anmelden
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
     </nav>
   );
 }

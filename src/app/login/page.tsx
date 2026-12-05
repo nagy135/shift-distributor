@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import Link from "next/link";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -47,7 +46,9 @@ export default function LoginPage() {
           type="password"
           required
         />
-        {error && <p className="text-red-700 dark:text-red-300 text-sm">{error}</p>}
+        {error && (
+          <p className="text-red-700 dark:text-red-300 text-sm">{error}</p>
+        )}
         <Button
           type="submit"
           disabled={loading}
@@ -56,11 +57,8 @@ export default function LoginPage() {
           {loading ? "Anmeldung läuft..." : "Anmelden"}
         </Button>
       </form>
-      <p className="mt-4 text-sm">
-        Noch kein Konto?{" "}
-        <Link className="underline" href="/register">
-          Registrieren
-        </Link>
+      <p className="mt-4 text-sm text-muted-foreground">
+        Noch kein Konto? Zugänge werden von der Administration angelegt.
       </p>
     </div>
   );

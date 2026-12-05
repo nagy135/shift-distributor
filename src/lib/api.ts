@@ -341,6 +341,35 @@ export function createApiClient(apiFetch: ApiFetch = fetch) {
       });
       return readJson(response, "Failed to update user");
     },
+    create: async (payload: {
+      email: string;
+      password: string;
+      role: UserRole;
+      admin: boolean;
+      doctorId: number | null;
+    }): Promise<AdminUser> => {
+      const response = await apiFetch("/api/admin/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      return readJson(response, "Failed to create user");
+    },
+    setPassword: async (
+      userId: number,
+      password: string,
+    ): Promise<{ success: boolean }> => {
+      const response = await apiFetch(`/api/admin/users/${userId}/password`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ password }),
+      });
+      return readJson(response, "Failed to set password");
+    },
     remove: async (userId: number): Promise<{ success: boolean }> => {
       const response = await apiFetch(`/api/admin/users/${userId}`, {
         method: "DELETE",

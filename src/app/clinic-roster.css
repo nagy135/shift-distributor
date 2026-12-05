@@ -27,9 +27,6 @@
   background: var(--clinic-sky);
   color: var(--clinic-ink);
 }
-.clinic-auth {
-  border-color: #ffffff40;
-}
 .clinic-month > div:first-child {
   padding: 12px 0 26px;
   gap: 16px;
@@ -223,9 +220,6 @@
     font-size: 14px;
     line-height: 1.6;
     color: #daf1f4;
-  }
-  .clinic-auth {
-    justify-content: flex-start;
   }
   .clinic-main {
     width: calc(100% - 216px);

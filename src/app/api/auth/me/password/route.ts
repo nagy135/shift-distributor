@@ -5,6 +5,7 @@ import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import { getUserFromAuthHeader } from "@/lib/authz";
+import { MAX_PASSWORD_BYTES, MIN_USER_PASSWORD_LENGTH } from "@/lib/passwords";
 
 export async function PATCH(req: NextRequest) {
   const headerList = await headers();
@@ -24,19 +25,34 @@ export async function PATCH(req: NextRequest) {
     });
   }
 
-  const currentPassword = String((body as Record<string, unknown>).currentPassword ?? "");
-  const newPassword = String((body as Record<string, unknown>).newPassword ?? "");
+  const currentPassword = String(
+    (body as Record<string, unknown>).currentPassword ?? "",
+  );
+  const newPassword = String(
+    (body as Record<string, unknown>).newPassword ?? "",
+  );
 
   if (!currentPassword || !newPassword) {
     return new Response(
-      JSON.stringify({ error: "Aktuelles und neues Passwort sind erforderlich" }),
+      JSON.stringify({
+        error: "Aktuelles und neues Passwort sind erforderlich",
+      }),
       { status: 400 },
     );
   }
 
-  if (newPassword.length < 8) {
+  if (newPassword.length < MIN_USER_PASSWORD_LENGTH) {
     return new Response(
-      JSON.stringify({ error: "Das neue Passwort muss mindestens 8 Zeichen lang sein" }),
+      JSON.stringify({
+        error: `Das neue Passwort muss mindestens ${MIN_USER_PASSWORD_LENGTH} Zeichen lang sein`,
+      }),
+      { status: 400 },
+    );
+  }
+
+  if (Buffer.byteLength(newPassword, "utf8") > MAX_PASSWORD_BYTES) {
+    return new Response(
+      JSON.stringify({ error: "Das neue Passwort ist zu lang" }),
       { status: 400 },
     );
   }
@@ -53,7 +69,10 @@ export async function PATCH(req: NextRequest) {
     });
   }
 
-  const passwordMatches = await bcrypt.compare(currentPassword, user.passwordHash);
+  const passwordMatches = await bcrypt.compare(
+    currentPassword,
+    user.passwordHash,
+  );
   if (!passwordMatches) {
     return new Response(
       JSON.stringify({ error: "Das aktuelle Passwort ist falsch" }),

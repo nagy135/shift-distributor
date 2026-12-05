@@ -36,7 +36,6 @@ type AuthContextValue = {
   clearAuth: () => void;
   getSessionGeneration: () => number;
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 };
 
@@ -151,17 +150,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
     [clearAuth, loadMe],
   );
-  const register = useCallback(
-    async (email: string, password: string) => {
-      await fetchJson("/api/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-      await login(email, password);
-    },
-    [login],
-  );
   const logout = useCallback(async () => {
     clearAuth();
     await fetchJson("/api/auth/logout", { method: "POST" });
@@ -175,7 +163,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       refreshAccessToken,
       clearAuth,
       login,
-      register,
       logout,
       getSessionGeneration,
     }),
@@ -187,7 +174,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       refreshAccessToken,
       clearAuth,
       login,
-      register,
       logout,
       getSessionGeneration,
     ],

@@ -22,6 +22,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAdminUsersQueries } from "@/components/admin/useAdminUsersQueries";
+import {
+  CreateUserDialog,
+  type CreateUserPayload,
+} from "@/components/admin/CreateUserDialog";
+import { SetPasswordDialog } from "@/components/admin/SetPasswordDialog";
+import { toast } from "sonner";
 import { USER_ROLES, ROLE_LABELS, type UserRole } from "@/lib/roles";
 
 const UNASSIGNED_DOCTOR_VALUE = "none";
@@ -40,8 +46,14 @@ export default function AdminUsersPage() {
   const router = useRouter();
   const { user, isLoading } = useAuth();
   const canManage = user?.admin === true;
-  const { usersQuery, doctorsQuery, updateUserMutation, deleteUserMutation } =
-    useAdminUsersQueries(canManage);
+  const {
+    usersQuery,
+    doctorsQuery,
+    updateUserMutation,
+    createUserMutation,
+    setPasswordMutation,
+    deleteUserMutation,
+  } = useAdminUsersQueries(canManage);
   const [error, setError] = useState<string | null>(null);
   const [busyUserId, setBusyUserId] = useState<number | null>(null);
   const [isDoctorDialogOpen, setIsDoctorDialogOpen] = useState(false);
@@ -49,6 +61,8 @@ export default function AdminUsersPage() {
   const [selectedDoctorId, setSelectedDoctorId] = useState(
     UNASSIGNED_DOCTOR_VALUE,
   );
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [passwordUser, setPasswordUser] = useState<AdminUser | null>(null);
 
   useEffect(() => {
     if (!isLoading && !canManage) {
@@ -149,6 +163,16 @@ export default function AdminUsersPage() {
     }
   };
 
+  const handleCreateUser = async (payload: CreateUserPayload) => {
+    const created = await createUserMutation.mutateAsync(payload);
+    toast.success(`Benutzer ${created.email} angelegt`);
+  };
+
+  const handleSetPassword = async (userId: number, password: string) => {
+    await setPasswordMutation.mutateAsync({ userId, password });
+    toast.success("Passwort gesetzt");
+  };
+
   const handleDoctorSave = async () => {
     if (!selectedUser) return;
 
@@ -188,16 +212,23 @@ export default function AdminUsersPage() {
 
   return (
     <div className="clinic-page space-y-6 max-sm:space-y-3">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-semibold max-sm:text-[21px]">Benutzer</h2>
+          <h2 className="text-2xl font-semibold max-sm:text-[21px]">
+            Benutzer
+          </h2>
           <p className="text-sm text-muted-foreground">
             Benutzerrollen und Zugriffe verwalten.
           </p>
         </div>
+        <Button onClick={() => setIsCreateDialogOpen(true)}>
+          Benutzer anlegen
+        </Button>
       </div>
 
-      {queryError && <div className="text-sm text-destructive">{queryError}</div>}
+      {queryError && (
+        <div className="text-sm text-destructive">{queryError}</div>
+      )}
 
       <div className="overflow-x-auto rounded-lg border">
         <table className="clinic-user-table min-w-full text-sm">
@@ -302,14 +333,24 @@ export default function AdminUsersPage() {
                   </td>
                   <td className="px-4 py-3">{formatDate(row.createdAt)}</td>
                   <td className="px-4 py-3 text-right">
-                    <Button
-                      variant="destructive"
-                      size="sm"
-                      onClick={() => void handleDelete(row.id)}
-                      disabled={isBusy}
-                    >
-                      Löschen
-                    </Button>
+                    <div className="flex justify-end gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setPasswordUser(row)}
+                        disabled={isBusy}
+                      >
+                        Passwort setzen
+                      </Button>
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        onClick={() => void handleDelete(row.id)}
+                        disabled={isBusy}
+                      >
+                        Löschen
+                      </Button>
+                    </div>
                   </td>
                 </tr>
               );
@@ -387,13 +428,32 @@ export default function AdminUsersPage() {
             </Button>
             <Button
               onClick={() => void handleDoctorSave()}
-              disabled={busyUserId === selectedUser?.id || doctorsQuery.isFetching}
+              disabled={
+                busyUserId === selectedUser?.id || doctorsQuery.isFetching
+              }
             >
               Speichern
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <CreateUserDialog
+        open={isCreateDialogOpen}
+        onOpenChange={setIsCreateDialogOpen}
+        doctors={doctors}
+        isDoctorsLoading={doctorsQuery.isFetching}
+        onCreate={handleCreateUser}
+      />
+
+      <SetPasswordDialog
+        user={passwordUser}
+        open={passwordUser !== null}
+        onOpenChange={(open) => {
+          if (!open) setPasswordUser(null);
+        }}
+        onSubmit={handleSetPassword}
+      />
     </div>
   );
 }

@@ -50,6 +50,22 @@ export function useAdminUsersQueries(enabled: boolean) {
     },
   });
 
+  const createUserMutation = useMutation({
+    mutationFn: adminUsersApi.create,
+    onSuccess: async (createdUser) => {
+      queryClient.setQueryData<AdminUser[]>(["admin-users"], (currentUsers) => [
+        ...(currentUsers ?? []),
+        createdUser,
+      ]);
+      await queryClient.invalidateQueries({ queryKey: ["admin-users"] });
+    },
+  });
+
+  const setPasswordMutation = useMutation({
+    mutationFn: ({ userId, password }: { userId: number; password: string }) =>
+      adminUsersApi.setPassword(userId, password),
+  });
+
   const deleteUserMutation = useMutation({
     mutationFn: (userId: number) => adminUsersApi.remove(userId),
     onSuccess: (_, deletedUserId) => {
@@ -63,6 +79,8 @@ export function useAdminUsersQueries(enabled: boolean) {
     usersQuery,
     doctorsQuery,
     updateUserMutation,
+    createUserMutation,
+    setPasswordMutation,
     deleteUserMutation,
   };
 }

@@ -17,6 +17,7 @@ import { useApiClient } from "@/lib/use-api-client";
 import { useAuthorizedFetch } from "@/lib/use-authorized-fetch";
 import { useQuery } from "@tanstack/react-query";
 import { ROLE_LABELS } from "@/lib/roles";
+import { MIN_USER_PASSWORD_LENGTH } from "@/lib/passwords";
 
 type ProfileModalProps = {
   open: boolean;
@@ -57,7 +58,7 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
   const passwordsMatch = newPassword === confirmPassword;
   const canSubmit =
     currentPassword.length > 0 &&
-    newPassword.length >= 8 &&
+    newPassword.length >= MIN_USER_PASSWORD_LENGTH &&
     passwordsMatch;
 
   const handleChangePassword = async (e: React.FormEvent) => {
@@ -83,7 +84,11 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
       setNewPassword("");
       setConfirmPassword("");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Fehler beim Ändern des Passworts");
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Fehler beim Ändern des Passworts",
+      );
     } finally {
       setIsSaving(false);
     }
@@ -111,14 +116,18 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
               <User className="h-4 w-4 shrink-0 text-muted-foreground" />
               <div className="min-w-0">
                 <p className="text-xs text-muted-foreground">Rolle</p>
-                <p className="text-sm font-medium">{user?.role ? ROLE_LABELS[user.role] : "—"}</p>
+                <p className="text-sm font-medium">
+                  {user?.role ? ROLE_LABELS[user.role] : "—"}
+                </p>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
               <Stethoscope className="h-4 w-4 shrink-0 text-muted-foreground" />
               <div className="min-w-0">
-                <p className="text-xs text-muted-foreground">Verbundener Arzt</p>
+                <p className="text-xs text-muted-foreground">
+                  Verbundener Arzt
+                </p>
                 <p className="text-sm font-medium">
                   {connectedDoctor ? connectedDoctor.name : "—"}
                 </p>
@@ -158,11 +167,12 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
                   onChange={(e) => setNewPassword(e.target.value)}
                   autoComplete="new-password"
                 />
-                {newPassword.length > 0 && newPassword.length < 8 && (
-                  <p className="text-xs text-destructive">
-                    Mindestens 8 Zeichen erforderlich
-                  </p>
-                )}
+                {newPassword.length > 0 &&
+                  newPassword.length < MIN_USER_PASSWORD_LENGTH && (
+                    <p className="text-xs text-destructive">
+                      Mindestens {MIN_USER_PASSWORD_LENGTH} Zeichen erforderlich
+                    </p>
+                  )}
               </div>
 
               <div className="space-y-1">
